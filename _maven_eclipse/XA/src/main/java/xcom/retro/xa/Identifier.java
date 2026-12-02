@@ -5,6 +5,7 @@ package xcom.retro.xa ;
 
 import static xcom.retro.xa.expressions.ExpressionUtils.EXPR_asBytes ;
 
+import java.nio.ByteBuffer ;
 import java.util.ArrayList ;
 import java.util.List ;
 
@@ -24,7 +25,7 @@ public class Identifier {
 		//@formatter:off
 
 		/**
-		 * 
+		 *
 		 */
 		int fn ;
 		public int fn() { return fn ; }
@@ -34,7 +35,7 @@ public class Identifier {
 		}
 
 		/**
-		 * 
+		 *
 		 */
 		int ln ;
 		public int ln() { return ln ; }
@@ -44,7 +45,7 @@ public class Identifier {
 		}
 
 		/**
-		 * 
+		 *
 		 */
 		int sn ;
 		public int sn() { return sn ; }
@@ -72,13 +73,13 @@ public class Identifier {
 	//@formatter:off
 
 	/**
-	 * 
+	 *
 	 */
 	String moniker ;
 	public String moniker() { return moniker ; }
 
 	/**
-	 * 
+	 *
 	 */
 	Reference origin ;
 	public Reference origin() { return origin ; }
@@ -88,25 +89,25 @@ public class Identifier {
 	}
 
 	/**
-	 * 
+	 *
 	 */
 	List<Reference> references ;
 	public List<Reference> references() { return references ; }
 
 	/**
-	 * 
+	 *
 	 */
 	String scopedMoniker ;
 	public String scopedMoniker() { return scopedMoniker ; }
 
 	/**
-	 * 
+	 *
 	 */
 	Integer sizeInBytes ;
 	public Integer sizeInBytes() { return sizeInBytes ; }
 
 	/**
-	 * 
+	 *
 	 */
 	IdentifierTypes type ;
 	public IdentifierTypes type() { return type ; }
@@ -114,9 +115,9 @@ public class Identifier {
 		this.type = type ;
 		return this ;
 	}
-	
+
 	/**
-	 * 
+	 *
 	 */
 	byte[] value ;
 	public byte[] value() { return value ; }
@@ -167,7 +168,7 @@ public class Identifier {
 	//
 
 	@Override
-	public String toString() {
-		return "(" + moniker + ", " + scopedMoniker + ", type: " + getClass().getSimpleName() + ", value: " + value + ")" ;
+	public String toString() {	
+		return "(" + moniker + ", " + scopedMoniker + ", type: " + getClass().getSimpleName() + ", value: " + (value!=null?ByteBuffer.wrap(value).getInt():value) + ")" ;
 	}
 }

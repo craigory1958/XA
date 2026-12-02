@@ -148,15 +148,15 @@ public interface AssemblyListener extends ParseTreeListener {
 	 */
 	void exitLabel(AssemblyParser.LabelContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link AssemblyParser#scopedLabel}.
+	 * Enter a parse tree produced by {@link AssemblyParser#localLabel}.
 	 * @param ctx the parse tree
 	 */
-	void enterScopedLabel(AssemblyParser.ScopedLabelContext ctx);
+	void enterLocalLabel(AssemblyParser.LocalLabelContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link AssemblyParser#scopedLabel}.
+	 * Exit a parse tree produced by {@link AssemblyParser#localLabel}.
 	 * @param ctx the parse tree
 	 */
-	void exitScopedLabel(AssemblyParser.ScopedLabelContext ctx);
+	void exitLocalLabel(AssemblyParser.LocalLabelContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link AssemblyParser#expr}.
 	 * @param ctx the parse tree

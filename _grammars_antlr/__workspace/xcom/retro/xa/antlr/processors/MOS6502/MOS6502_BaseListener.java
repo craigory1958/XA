@@ -401,13 +401,13 @@ public class MOS6502_BaseListener implements MOS6502_Listener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterScopedLabel(MOS6502_Parser.ScopedLabelContext ctx) { }
+	@Override public void enterLocalLabel(MOS6502_Parser.LocalLabelContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitScopedLabel(MOS6502_Parser.ScopedLabelContext ctx) { }
+	@Override public void exitLocalLabel(MOS6502_Parser.LocalLabelContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *

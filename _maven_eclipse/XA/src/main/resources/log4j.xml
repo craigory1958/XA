@@ -33,6 +33,23 @@
 		<appender-ref ref="stdout-appender" />
 	</logger>
 
+ 	<logger name="xcom.utils4j.CLArgs" additivity="false">
+		<level value="warn" />
+		<appender-ref ref="stdout-appender" />
+	</logger>
+
+
+	<logger name="xcom.retro.xa" additivity="false">
+		<level value="warn" />
+		<appender-ref ref="stdout-appender" />
+	</logger>
+
+	<logger name="xcom.retro.xa.XA$Args" additivity="false">
+		<level value="warn" />
+		<appender-ref ref="stdout-appender" />
+	</logger>
+ 
+
  	<logger name="xcom.retro.xa.processors.MOS6502" additivity="false">
 		<level value="warn" />
 		<appender-ref ref="stdout-appender" />
@@ -52,12 +69,6 @@
 		<level value="warn" />
 		<appender-ref ref="stdout-appender" />
 	</logger>
-
-	<logger name="xcom.retro.xa" additivity="false">
-		<level value="warn" />
-		<appender-ref ref="stdout-appender" />
-	</logger>
- 
 
 
 	<!-- Application Loggers -->

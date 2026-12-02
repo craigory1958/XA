@@ -36,7 +36,7 @@ symbol:  '.' ( Identifier | Directives ) ;
 
 
 label:  Identifier ;
-scopedLabel:  '@' Identifier ;
+localLabel:  '@' Identifier ;
 
 
 Directives:
@@ -59,12 +59,12 @@ Directives:
 
 expr:  term ( ( binary | comparison ) term )* ;
 
-term:  org | scopedIdentifier | qualifiedIdentifier | dottedIdentifier | literal | '(' expr ')' | unary term ;
+term:  org | scopedIdentifier | qualifiedIdentifier | dottedIdentifier | identifier | literal | '(' expr ')' | unary term ;
 org:  '*' ;
 
 
 dottedIdentifier:  '.' identifier ;
-qualifiedIdentifier:  ( dottedIdentifier ':' )* ( identifier ':' )* identifier ;
+qualifiedIdentifier:  (( dottedIdentifier ':' ) | ( identifier ':' ))+ identifier ;
 scopedIdentifier:  '@' identifier ;
 identifier:  Identifier | Directives | ( '${' Identifier '}' ) ;
 

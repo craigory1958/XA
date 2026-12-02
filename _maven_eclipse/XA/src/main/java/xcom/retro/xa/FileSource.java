@@ -81,8 +81,8 @@ public class FileSource implements iSource {
 	}
 
 
-	public FileSource(final int fn, final String fSpec, final boolean list, final Segment segment, final Map<String, Object> substituions, final String[] delimiters)
-			throws FileNotFoundException {
+	public FileSource(final int fn, final String fSpec, final boolean list, final Segment segment, final Map<String, Object> substituions,
+			final String[] delimiters) throws FileNotFoundException {
 
 		this.fn = fn ;
 		this.fSpec = fSpec ;
@@ -107,8 +107,8 @@ public class FileSource implements iSource {
 	}
 
 
-	public FileSource(final int fn, final String fSpec, final boolean list, final Segment segment, final String qualifier, final Map<String, Object> substituions,
-			final String[] delimiters) throws FileNotFoundException {
+	public FileSource(final int fn, final String fSpec, final boolean list, final Segment segment, final String qualifier,
+			final Map<String, Object> substituions, final String[] delimiters) throws FileNotFoundException {
 
 		this.fn = fn ;
 		this.fSpec = fSpec ;

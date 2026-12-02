@@ -67,7 +67,7 @@ public class _Test_decodeCommandLineArg_Source {
 
 	public _Test_decodeCommandLineArg_Source(final Object[] args, final Object[] expected) {
 
-		this.args = Arrays.copyOf(args, args.length+1, String[].class) ;
+		this.args = Arrays.copyOf(args, args.length + 1, String[].class) ;
 		this.args[(args.length > 0 ? args.length - 1 : 0)] = "" ;
 		this.args[args.length] = (args.length > 0 ? (String) args[args.length - 1] : "") ;
 

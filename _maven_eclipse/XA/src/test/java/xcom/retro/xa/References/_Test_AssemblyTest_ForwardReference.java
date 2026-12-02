@@ -13,7 +13,7 @@ import xcom.retro.xa.AssemblyTest ;
 
 
 @RunWith(Parameterized.class)
-public class _Test_AssemblyTest_ForwardReference extends AssemblyTest{
+public class _Test_AssemblyTest_ForwardReference extends AssemblyTest {
 
 	@Parameterized.Parameters
 	public static Collection<Object[]> data() {

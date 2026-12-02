@@ -3,13 +3,12 @@
 package xcom.retro.xa ;
 
 
-import static xcom.retro.xa.XA$Args.$Arg_Binary ;
-import static xcom.retro.xa.XA$Args.$Arg_Format ;
-import static xcom.retro.xa.XA$Args.$Arg_List ;
-import static xcom.retro.xa.XA$Args.$Arg_Processor ;
-import static xcom.retro.xa.XA$Args.$Arg_XRef ;
+import static xcom.retro.xa.XA$Args.$ArgLong_Binary ;
+import static xcom.retro.xa.XA$Args.$ArgLong_Format ;
+import static xcom.retro.xa.XA$Args.$ArgLong_List ;
+import static xcom.retro.xa.XA$Args.$ArgLong_Processor ;
+import static xcom.retro.xa.XA$Args.$ArgLong_XRef ;
 import static xcom.retro.xa.XA$Args.CommandLineOptions ;
-import static xcom.retro.xa.XA$Args.decodeCommandLine ;
 import static xcom.retro.xa.XA.AssemblyPhases.Assemble ;
 import static xcom.retro.xa.XA.AssemblyPhases.Extrude ;
 import static xcom.retro.xa.XA.AssemblyPhases.Generate ;
@@ -41,7 +40,6 @@ import org.antlr.v4.runtime.TokenStream ;
 import org.antlr.v4.runtime.tree.ParseTreeListener ;
 import org.antlr.v4.runtime.tree.ParseTreeWalker ;
 import org.apache.commons.cli.CommandLine ;
-import org.apache.commons.cli.DefaultParser ;
 import org.apache.commons.io.FileUtils ;
 import org.apache.commons.lang3.StringUtils ;
 import org.fest.reflect.core.Reflection ;
@@ -76,7 +74,7 @@ public class XA {
 	private static final Logger Console = LoggerFactory.getLogger(ConsoleLoggerName) ;
 
 	static final String AppClassname = XA.class.getName() ;
-	static final String AppDesc = XA.class.getSimpleName() + " - 6502 Cross Assembler" ;
+	static final String AppDesc = XA.class.getSimpleName() + " - Microprocessor Cross Assembler" ;
 	static final String AppName = XA.class.getSimpleName() ;
 	static final String AppSee = "See https://github.com/craigory1958/XA" ;
 	static final String AppUsage = "java -cp " + XA.class.getSimpleName().toLowerCase() + ".jar" + XA.class.getName() + " [options] src" ;
@@ -86,33 +84,36 @@ public class XA {
 	Properties props ;
 	AssemblyContext actx ;
 
-	Map<String, Class<Class<? extends iExtruder>>> extruders ;
-	Map<String, Class<Class<? extends iProcessor>>> processors ;
-	ParseTreeListener processor ;
+
+	//
+	//
+	//
+
+	protected XA() {}
 
 
-	public XA() {
-		actx = new AssemblyContext() ;
-	}
+	public XA(final AssemblyContext actx, final CommandLine cmd, final XA$Args $args, final Map<String, Object> decoded, final Properties props) {
 
+		this.actx = actx ;
 
-	public XA(CommandLine cmd, XA$Args $args, Map<String, Object> decoded, Properties props) {
-		
-		actx = new AssemblyContext() ;
-		
-		actx.cmd = cmd ;
-		actx.$args = $args ;
-		actx.decodedArgs = decoded ;
+		this.actx.cmd = cmd ;
+		this.actx.$args = $args ;
+		this.actx.decodedArgs = decoded ;
+
 		this.props = props ;
 	}
 
+
+	//
+	//
+	//
 
 	XA init() throws Exception {
 
 		actx.phase = Init ;
 
 		{
-			final aProcessor processor = processors.get(actx.decodedArgs.get($Arg_Processor)).getAnnotation(aProcessor.class) ;
+			final aProcessor processor = actx.processors.get(actx.decodedArgs.get($ArgLong_Processor)).getAnnotation(aProcessor.class) ;
 
 			final Class<? extends Lexer> lexerClass = Reflection.type(processor.lexar().getName()).loadAs(Lexer.class) ;
 			actx.lexer = Reflection.constructor().withParameterTypes(CharStream.class).in(lexerClass).newInstance(CharStreams.fromString("")) ;
@@ -121,7 +122,7 @@ public class XA {
 			actx.parser = Reflection.constructor().withParameterTypes(TokenStream.class).in(parserClass).newInstance(new CommonTokenStream(actx.lexer)) ;
 
 			final Class<? extends ParseTreeListener> listenerClass = Reflection.type(processor.listener().getName()).loadAs(ParseTreeListener.class) ;
-			this.processor = Reflection.constructor().withParameterTypes(AssemblyContext.class).in(listenerClass).newInstance(actx) ;
+			actx.processor = Reflection.constructor().withParameterTypes(AssemblyContext.class).in(listenerClass).newInstance(actx) ;
 		}
 
 
@@ -183,8 +184,8 @@ public class XA {
 
 				actx.statement.pctx = AssemblyUtils.ASMB_parseStatement(line, actx.lexer, actx.parser) ;
 
-				logEvent(actx.$args(), actx.phase(), "asmb", "(asmb) {}: parse statement w/{})", this.getClass(), processor.getClass().getSimpleName()) ;
-				walker.walk(processor, actx.statement.pctx) ;
+				logEvent(actx.$args(), actx.phase(), "asmb", "(asmb) {}: parse statement w/{})", this.getClass(), actx.processor.getClass().getSimpleName()) ;
+				walker.walk(actx.processor, actx.statement.pctx) ;
 
 				if ( actx.statement.assemblyEnable() )
 					actx.statement.block = Lists.last(actx.segment.blocks) ;
@@ -236,7 +237,7 @@ public class XA {
 		logEvent(actx.$args(), actx.phase(), Generate.name(), "\nBeginning {} phase ...\n", Generate.name()) ;
 		logEvent(actx.$args(), actx.phase(), "gen", "(gen) {}: identifiers: {}", this.getClass(), actx.identifiers) ;
 
-		if ( actx.cmd.hasOption($Arg_Binary) )
+		if ( actx.cmd.hasOption($ArgLong_Binary) )
 			for ( final Statement statement : actx.statements ) {
 				actx.statement = statement ;
 				logEvent(actx.$args(), actx.phase(), "src", ">>>{}", actx.statement.line) ;
@@ -255,19 +256,19 @@ public class XA {
 		actx.phase = Extrude ;
 		logEvent(actx.$args(), actx.phase(), Extrude.name(), "\nBeginning {} phase ...\n", Extrude.name()) ;
 
-		if ( actx.cmd.hasOption($Arg_Binary) ) {
+		if ( actx.cmd.hasOption($ArgLong_Binary) ) {
 
-			final String extruderClassname = extruders.get(actx.decodedArgs.get($Arg_Format)).getName() ;
+			final String extruderClassname = actx.extruders.get(actx.decodedArgs.get($ArgLong_Format)).getName() ;
 			final Class<? extends iExtruder> extruderClass = Reflection.type(extruderClassname).loadAs(iExtruder.class) ;
 			final iExtruder extruder = Reflection.constructor().in(extruderClass).newInstance() ;
 
-			try ( FileWriter fileWriter = new FileWriter((String) actx.decodedArgs.get($Arg_Binary)); PrintWriter out = new PrintWriter(fileWriter); ) {
+			try ( FileWriter fileWriter = new FileWriter((String) actx.decodedArgs.get($ArgLong_Binary)); PrintWriter out = new PrintWriter(fileWriter); ) {
 				extruder.extrude(out, actx) ;
 			}
 
 			Console.info("") ;
-			Console.info((String) actx.decodedArgs.get($Arg_Binary)) ;
-			Console.info(FileUtils.readFileToString(new File((String) actx.decodedArgs.get($Arg_Binary)), Charset.defaultCharset())) ;
+			Console.info((String) actx.decodedArgs.get($ArgLong_Binary)) ;
+			Console.info(FileUtils.readFileToString(new File((String) actx.decodedArgs.get($ArgLong_Binary)), Charset.defaultCharset())) ;
 		}
 
 
@@ -280,19 +281,19 @@ public class XA {
 		actx.phase = List ;
 		logEvent(actx.$args(), actx.phase(), List.name(), "\nBeginning {} phase ...\n", List.name()) ;
 
-		if ( actx.cmd.hasOption($Arg_List) ) {
+		if ( actx.cmd.hasOption($ArgLong_List) ) {
 
-			final String extruderClassname = extruders.get(AssemblyLister.class.getSimpleName()).getName() ;
+			final String extruderClassname = actx.extruders.get(AssemblyLister.class.getSimpleName()).getName() ;
 			final Class<? extends iExtruder> extruderClass = Reflection.type(extruderClassname).loadAs(iExtruder.class) ;
 			final iExtruder lister = Reflection.constructor().in(extruderClass).newInstance() ;
 
-			try ( FileWriter fileWriter = new FileWriter((String) actx.decodedArgs.get($Arg_List)); PrintWriter out = new PrintWriter(fileWriter); ) {
+			try ( FileWriter fileWriter = new FileWriter((String) actx.decodedArgs.get($ArgLong_List)); PrintWriter out = new PrintWriter(fileWriter); ) {
 				lister.extrude(out, actx) ;
 			}
 
 			Console.info("") ;
-			Console.info((String) actx.decodedArgs.get($Arg_List)) ;
-			Console.info(FileUtils.readFileToString(new File((String) actx.decodedArgs.get($Arg_List)), Charset.defaultCharset())) ;
+			Console.info((String) actx.decodedArgs.get($ArgLong_List)) ;
+			Console.info(FileUtils.readFileToString(new File((String) actx.decodedArgs.get($ArgLong_List)), Charset.defaultCharset())) ;
 		}
 
 
@@ -305,19 +306,19 @@ public class XA {
 		actx.phase = XRef ;
 		logEvent(actx.$args(), actx.phase(), XRef.name(), "\nBeginning {} phase ...\n", XRef.name()) ;
 
-		if ( actx.cmd.hasOption($Arg_XRef) ) {
+		if ( actx.cmd.hasOption($ArgLong_XRef) ) {
 
-			final String extruderClassname = extruders.get(XRefLister.class.getSimpleName()).getName() ;
+			final String extruderClassname = actx.extruders.get(XRefLister.class.getSimpleName()).getName() ;
 			final Class<? extends iExtruder> extruderClass = Reflection.type(extruderClassname).loadAs(iExtruder.class) ;
 			final iExtruder lister = Reflection.constructor().in(extruderClass).newInstance() ;
 
-			try ( FileWriter fileWriter = new FileWriter((String) actx.decodedArgs.get($Arg_XRef)); PrintWriter out = new PrintWriter(fileWriter); ) {
+			try ( FileWriter fileWriter = new FileWriter((String) actx.decodedArgs.get($ArgLong_XRef)); PrintWriter out = new PrintWriter(fileWriter); ) {
 				lister.extrude(out, actx) ;
 			}
 
 			Console.info("") ;
-			Console.info((String) actx.decodedArgs.get($Arg_XRef)) ;
-			Console.info(FileUtils.readFileToString(new File((String) actx.decodedArgs.get($Arg_XRef)), Charset.defaultCharset())) ;
+			Console.info((String) actx.decodedArgs.get($ArgLong_XRef)) ;
+			Console.info(FileUtils.readFileToString(new File((String) actx.decodedArgs.get($ArgLong_XRef)), Charset.defaultCharset())) ;
 		}
 
 
@@ -333,65 +334,81 @@ public class XA {
 
 		// Load properties ...
 
-		final Properties props = Props.load(XA.class, AppName + ".properties") ;
+		final Properties $props = Props.load(XA.class, AppName + ".properties") ;
+		CLArgs.loadAppProps($props, AppClassname, AppDesc, AppName, AppSee, AppUsage, AppVersion) ;
 
 
 		// Parse and decode base command line arguments ...
 
 		final String[] _args = Arrays.copyOf(args, args.length + 1) ;
-		_args[(args.length > 0 ? args.length - 1 : 0)] = "" ;
+		_args[(args.length > 0 ? args.length - 1 : 0)] = "-source" ;
 		_args[args.length] = (args.length > 0 ? args[args.length - 1] : "") ;
 
-		final CommandLine cmd = new DefaultParser().parse(CommandLineOptions, _args) ;
+		final CommandLine $cmd = CLArgs.parseCommandLine(_args, CommandLineOptions, $props, ExitOnHelpOrVersion, Console) ;
+		final XA$Args $args = new XA$Args($cmd, $props, args, Console) ;
 
-		final XA$Args $args = new XA$Args(cmd, props, _args, Console) ;
-		$args.loadAppProps(props, AppClassname, AppDesc, AppName, AppSee, AppUsage, AppVersion) ;
 
-		final Map<String, Object> decoded = $args.decodeCommandLineArgs(cmd, CommandLineOptions, props, ExitOnHelpOrVersion, $args.decodedArgs()) ;
+		//
 
-		logEvent($args, Init, "init", "(init) {}: props: {}", XA.class, props) ;
+		Map<String, Class<Class<? extends iProcessor>>> $processors = null ;
+		Map<String, Class<Class<? extends iExtruder>>> $extruders = null ;
+		Map<String, iDirective> $directives = null ;
+
+		final Map<String, Object> $ctx = new HashMap<>() ;
+		final AssemblyContext $actx = new AssemblyContext() ;
+
+		final LoggingEventBuilder _initLogger = getEventLogger($args, "init") ;
+
+		{
+			final String path = $props.getProperty("XA.processor.scan.classpath") ;
+			$processors = scanAndLoadByAnnotationType(path, aProcessor.class.getName(), $processors, _initLogger) ;
+			logEvent($args, Init, "init", "(init) {}: processors: {}", XA.class, $processors) ;
+
+			final Map<String, aProcessor> $srcFNExts = buildSourceFilenameExtensions($processors) ;
+			logEvent($args, Init, "init", "(init) {}: srcFNExts: {}", XA.class, $srcFNExts) ;
+
+			$actx.processors = $processors ;
+			$ctx.put("$processors", $processors) ;
+			$ctx.put("$srcFNExts", $srcFNExts) ;
+		}
+
+		{
+			final String path = $props.getProperty("XA.extruder.scan.classpath") ;
+			$extruders = scanAndLoadByAnnotationType(path, aExtruder.class.getName(), $extruders, _initLogger) ;
+			logEvent($args, Init, "init", "(init) {}: extruders: {}", XA.class, $extruders) ;
+
+			$actx.extruders = $extruders ;
+			$ctx.put("$extruders", $extruders) ;
+		}
+
+		{
+			final String path = $props.getProperty("XA.directive.scan.classpath") ;
+			$directives = scanAndInstantiateByAnnotationType(path, aDirective.class.getName(), iDirective.class, $directives, $actx, _initLogger) ;
+			logEvent($args, Init, "init", "(init) {}: directives: {}", XA.class, $directives) ;
+
+			$actx.directives = $directives ;
+			$ctx.put("$directives", $directives) ;
+		}
+
+
+		Map<String, Object> $decodedArgs = $args.decodeCommandLine($args, CommandLineOptions, $props, $ctx, ExitOnHelpOrVersion, Console) ;
+
+
+		// Decode misc. arguments ...
+
+		$decodedArgs = XA$Args.decodeMiscArgs($decodedArgs, $cmd, $props, $ctx, Console) ;
+
+		logEvent($args, Init, "init", "(init) {}: props: {}", XA.class, $props) ;
 		logEvent($args, Init, "init", "(init) {}: args: {}", XA.class, Arrays.asList(_args)) ;
-		logEvent($args, Init, "init", "(init) {}: decodedArgs: {}", XA.class, decoded) ;
+		logEvent($args, Init, "init", "(init) {}: decodedArgs: {}", XA.class, $decodedArgs) ;
 
 
 		// Instantiate and process ...
 
-		final XA $ = new XA(cmd, $args, decoded, props) ;
+		final XA $ = new XA($actx, $cmd, $args, $decodedArgs, $props) ;
 
-		{
-			final String path = $.props.getProperty("XA.processor.scan.classpath") ;
-			$.processors = scanAndLoadByAnnotationType(path, aProcessor.class.getName(), $.processors, ASMB_getEventLogger($.actx.$args(), "init")) ;
-
-			logEvent($.actx.$args(), Init, "init", "(init) {}: processors: {}", XA.class, $.processors) ;
-		}
-
-		{
-			final String path = $.props.getProperty("XA.extruder.scan.classpath") ;
-			$.extruders = scanAndLoadByAnnotationType(path, aExtruder.class.getName(), $.extruders, ASMB_getEventLogger($.actx.$args(), "init")) ;
-
-			logEvent($.actx.$args(), Init, "init", "(init) {}: extruders: {}", XA.class, $.extruders) ;
-		}
-
-		{
-			final String path = $.props.getProperty("XA.directive.scan.classpath") ;
-			$.actx.directives = scanAndInstantiateByAnnotationType(path, aDirective.class.getName(), iDirective.class, $.actx.directives, $.actx,
-					ASMB_getEventLogger($.actx.$args(), "init")) ;
-
-			logEvent($.actx.$args(), Init, "init", "(init) {}: directives: {}", XA.class, $.actx.directives) ;
-		}
-
-
-		final Map<String, aProcessor> srcFNExts = buildSourceFilenameExtensions($.processors) ;
-		logEvent($.actx.$args(), Init, "init", "(init) {}: srcFNExts: {}", XA.class, srcFNExts) ;
-
-
-		// Decode command line arguments ...
-
-		$.actx.decodedArgs = decodeCommandLine($.actx.cmd, srcFNExts, $.props, $.actx.decodedArgs) ;
-		logEvent($.actx.$args(), Init, "init", "(init) {}: decodedArgs: {}", XA.class, $.actx.decodedArgs) ;
-
-
-		CLArgs.printToolUsage(AppUsage, AppDesc, $.actx.decodedArgs(), Console) ;
+		CLArgs.printToolUsage(AppUsage, AppDesc, $decodedArgs, Console) ;
+		CLArgs.printToolUsage(AppUsage, AppDesc, $cmd.getOptions(), Console) ;
 
 
 		//
@@ -399,21 +416,6 @@ public class XA {
 		$.init().parse().assemble().generate().extrude().list().xref() ;
 
 		Console.info("Done.") ;
-	}
-
-
-	static Map<String, aProcessor> buildSourceFilenameExtensions(final Map<String, Class<Class<? extends iProcessor>>> processors) {
-
-		final Map<String, aProcessor> srcFNExts = new HashMap<>() ;
-
-		for ( final String id : processors.keySet() ) {
-			final aProcessor processor = processors.get(id).getAnnotation(aProcessor.class) ;
-			for ( final String fnExt : processor.extensions() )
-				srcFNExts.put(fnExt.toLowerCase(), processor) ;
-		}
-
-
-		return srcFNExts ;
 	}
 
 
@@ -479,7 +481,29 @@ public class XA {
 	}
 
 
-	public static LoggingEventBuilder ASMB_getEventLogger(final XA$Args $args, final String event) {
+	//
+	//
+	//
+
+	static Map<String, aProcessor> buildSourceFilenameExtensions(final Map<String, Class<Class<? extends iProcessor>>> processors) {
+
+		final Map<String, aProcessor> srcFNExts = new HashMap<>() ;
+
+		for ( final String id : processors.keySet() ) {
+			final aProcessor processor = processors.get(id).getAnnotation(aProcessor.class) ;
+			for ( final String fnExt : processor.extensions() )
+				srcFNExts.put(fnExt.toLowerCase(), processor) ;
+		}
+
+
+		return srcFNExts ;
+	}
+
+	//
+	//
+	//
+
+	public static LoggingEventBuilder getEventLogger(final XA$Args $args, final String event) {
 		return $args.getEventLogger(event) ;
 	}
 

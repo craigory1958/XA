@@ -9,13 +9,16 @@
 	BashUtils_echoBashSignature "###" $0 _args
 
 
-	antlr_uPFam="${_args[0]}"
-	antlr_uP="${_args[1]}"
-	antlr_uPVer="${_args[2]}"
-	antlr_asmbVer="${_args[3]}"
-	antlr_dirsVer="${_args[4]}"
-	antlr_exprVer="${_args[5]}"
-	antlr_cmd="${_args[6]}"
+    echo "buildGranner.sh - ANTLR build grammer utility"
+
+
+	antlr_uPFam_="${_args[0]}"
+	antlr_uP_="${_args[1]}"
+	antlr_uPVer_="${_args[2]}"
+	antlr_asmbVer_="${_args[3]}"
+	antlr_dirsVer_="${_args[4]}"
+	antlr_exprVer_="${_args[5]}"
+	#antlr_cmd_="${_args[6]}"
 
 
 	ProjectBase_PSpec="${_cwgBase__Home}"
@@ -28,7 +31,7 @@
     	
     bashParmRead=false
 
-	if [[ -z "${antlr_uPFam}" ]] ;  then
+	if [[ -z "${antlr_uPFam_}" ]] ;  then
 		
 		# Build list of microprocessor familiess ...
 		declare -A uPFams
@@ -51,18 +54,18 @@
 		# Decode microprocessor family selected ...
     	n=1
 		for uPFam in $( printf "%s\n" ${!uPFams[@]}  |  sort ) ;  do
-		    if [[ ${antlr_uPFam_} -eq ${n} ]] ;  then antlr_uPFam=${uPFam} ;  fi
+		    if [[ ${antlr_uPFam_} -eq ${n} ]] ;  then antlr_uPFam_=${uPFam} ;  fi
 		    ((n++))
         done
 	fi
 
 
-	if [[ -n "${antlr_uPFam}" && -z "${antlr_uP}" ]] ;  then
+	if [[ -n "${antlr_uPFam_}" && -z "${antlr_uP_}" ]] ;  then
 
 		# Build list of microprocessors ...
 		declare -A uPs
-		for file in ${GrammerSource_DSpec}/processors/_${antlr_uPFam}/* ;  do
-			uP=$( sed -e "s|${GrammerSource_DSpec}/processors/_${antlr_uPFam}/||" -e "s|_v*.*||" <<< ${file} )
+		for file in ${GrammerSource_DSpec}/processors/_${antlr_uPFam_}/* ;  do
+			uP=$( sed -e "s|${GrammerSource_DSpec}/processors/_${antlr_uPFam_}/||" -e "s|_v*.*||" <<< ${file} )
 			uPs[${uP}]=${uP}
 		done
 
@@ -80,18 +83,18 @@
 		# Decode microprocessor selected ...
     	n=1
 		for uP in $( printf "%s\n" ${!uPs[@]}  |  sort ) ;  do
-		    if [[ ${antlr_uP_} -eq ${n} ]] ;  then antlr_uP=${uP} ;  fi
+		    if [[ ${antlr_uP_} -eq ${n} ]] ;  then antlr_uP_=${uP} ;  fi
 		    ((n++))
         done
 	fi
 
 
-	if [[ -n "${antlr_uPFam}" && -z "${antlr_uPVer}" ]] ;  then
+	if [[ -n "${antlr_uPFam_}" && -z "${antlr_uPVer_}" ]] ;  then
 
 		# Build list of microprocessors grammer versions...
 		declare -A uPVers
-		for file in ${GrammerSource_DSpec}/processors/_${antlr_uPFam}/${antlr_uP}_* ;  do
-			uPVer=$( sed -e "s|${GrammerSource_DSpec}/processors/_${antlr_uPFam}/${antlr_uP}_||" -e "s|\.[^.]*$||" <<< ${file} )
+		for file in ${GrammerSource_DSpec}/processors/_${antlr_uPFam_}/${antlr_uP_}_* ;  do
+			uPVer=$( sed -e "s|${GrammerSource_DSpec}/processors/_${antlr_uPFam_}/${antlr_uP_}_||" -e "s|\.[^.]*$||" <<< ${file} )
 			uPVers[${uPVer}]=${uPVer}
 		done
 
@@ -103,7 +106,7 @@
 			((n++))
 		done
 
-		read -p "${antlr_uP} Version [$((n -1))]: " antlr_uPVer_
+		read -p "${antlr_uP_} Version [$((n -1))]: " antlr_uPVer_
 		bashParmRead=true
 	
 		# Decode microprocessors grammer version selected ...
@@ -111,13 +114,13 @@
 
    		n=1
 		for uPVer in $( printf "%s\n" ${!uPVers[@]}  |  sort ) ;  do
-		    if [[ ${antlr_uPVer_} -eq ${n} ]] ;  then antlr_uPVer=${uPVer} ;  fi
+		    if [[ ${antlr_uPVer_} -eq ${n} ]] ;  then antlr_uPVer_=${uPVer} ;  fi
 		    ((n++))
         done
 	fi
 
 
-	if [[ -n "${antlr_uPFam}" && -z "${antlr_asmbVer}" ]] ;  then
+	if [[ -n "${antlr_uPFam_}" && -z "${antlr_asmbVer_}" ]] ;  then
 
 		# Build list of assembly grammer versions...
 		declare -A asmbVers
@@ -142,13 +145,13 @@
 		
    		n=1
 		for asmbVer in $( printf "%s\n" ${!asmbVers[@]}  |  sort ) ;  do
-		    if [[ ${antlr_asmbVer_} -eq ${n} ]] ;  then antlr_asmbVer=${asmbVer} ;  fi
+		    if [[ ${antlr_asmbVer_} -eq ${n} ]] ;  then antlr_asmbVer_=${asmbVer} ;  fi
 		    ((n++))
         done
 	fi
 
 
-	if [[ -n "${antlr_uPFam}" && -z "${antlr_dirsVer}" ]] ;  then
+	if [[ -n "${antlr_uPFam_}" && -z "${antlr_dirsVer_}" ]] ;  then
 
 		# Build list of directive grammer versions...
 		declare -A dirsVers
@@ -173,13 +176,13 @@
 		
 	   	n=1
 		for dirsVer in $( printf "%s\n" "${!dirsVers[@]}"  |  sort ) ;  do
-		    if [[ ${antlr_dirsVer_} -eq ${n} ]] ;  then antlr_dirsVer=${dirsVer} ;  fi
+		    if [[ ${antlr_dirsVer_} -eq ${n} ]] ;  then antlr_dirsVer_=${dirsVer} ;  fi
 		    ((n++))
         done
 	fi
 
 
-	if [[ -n "${antlr_uPFam}" && -z "${antlr_exprVer}" ]] ;  then
+	if [[ -n "${antlr_uPFam_}" && -z "${antlr_exprVer_}" ]] ;  then
 
 		# Build list of expression grammer versions...
 		declare -A exprVers
@@ -204,99 +207,113 @@
 		
 	   	n=1
 		for exprVer in $( printf "%s\n" ${!exprVers[@]}  |  sort ) ;  do
-		    if [[ ${antlr_exprVer_} -eq ${n} ]] ;  then antlr_exprVer=${exprVer} ;  fi
+		    if [[ ${antlr_exprVer_} -eq ${n} ]] ;  then antlr_exprVer_=${exprVer} ;  fi
 		    ((n++))
         done
 	fi
 
 
-	if [[ -n "${antlr_uPFam}" && -z "${antlr_cmd}" ]] ;  then
-		
-		antlr_cmd_Default="B"
-			
-		echo ""
-		echo "[B] Build"
-		echo "[C] Compile"
-		echo "[D] Deploy"
-		echo "[K] Clean"
+	#if [[ -n "${antlr_uPFam_}" && -z "${antlr_cmd_}" ]] ;  then
+	#	
+	#	antlr_cmd_Default="B"
+	#		
+	#	echo ""
+	#	echo "[B] Build"
+	#	echo "[C] Compile"
+	#	echo "[D] Deploy"
+	#	echo "[K] Clean"
+	#
+	#	read -p "Command [${antlr_cmd_Default}]: " antlr_cmd_
+	#	bashParmRead=true
+	#	
+	#	if [[ -z "${antlr_cmd_}" ]] ;  then antlr_cmd_=${antlr_cmd_Default} ;  fi
+	#	if [[ "${antlr_cmd_^^}" == "B" ]] ;  then antlr_cmd_="BUILD" ;  fi
+	#	if [[ "${antlr_cmd_^^}" == "C" ]] ;  then antlr_cmd_="COMPILE" ;  fi
+	#	if [[ "${antlr_cmd_^^}" == "D" ]] ;  then antlr_cmd_="DEPLOY" ;  fi
+	#	if [[ "${antlr_cmd_^^}" == "K" ]] ;  then antlr_cmd_="CLEAN" ;  fi
+	#fi
 
-		read -p "Command [${antlr_cmd_Default}]: " antlr_cmd_
-		bashParmRead=true
-		
-		if [[ -z "${antlr_cmd_}" ]] ;  then antlr_cmd_=${antlr_cmd_Default} ;  fi
-		if [[ "${antlr_cmd_^^}" == "B" ]] ;  then antlr_cmd="BUILD" ;  fi
-		if [[ "${antlr_cmd_^^}" == "C" ]] ;  then antlr_cmd="COMPILE" ;  fi
-		if [[ "${antlr_cmd_^^}" == "D" ]] ;  then antlr_cmd="DEPLOY" ;  fi
-		if [[ "${antlr_cmd_^^}" == "K" ]] ;  then antlr_cmd="CLEAN" ;  fi
+
+	if [[ -n "${antlr_uPFam_}" ]] ;  then
+
+		echo ""
+		echo "       uP Family: ${antlr_uPFam_}"
+		echo "              uP: ${antlr_uP_}"
+		echo "          uP Ver: ${antlr_uPVer_}"
+		echo "    Assembly Ver: ${antlr_asmbVer_}"
+		echo "  Directives Ver: ${antlr_dirsVer_}"
+		echo " Expressions Ver: ${antlr_exprVer_}"
+		echo "         Command: ${antlr_cmd_}"
+		echo ""
 	fi
 
 
-	if [[ -n "${antlr_uPFam}" && -n "${antlr_cmd}" ]] ;  then
+	if [[ -n "${antlr_uPFam_}" ]]; then
 
-		echo ""
-		echo "       uP Family: ${antlr_uPFam}"
-		echo "              uP: ${antlr_uP}"
-		echo "          uP Ver: ${antlr_uPVer}"
-		echo "    Assembly Ver: ${antlr_asmbVer}"
-		echo "  Directives Ver: ${antlr_dirsVer}"
-		echo " Expressions Ver: ${antlr_exprVer}"
-		echo "         Command: ${antlr_cmd}"
-	fi
+		asmbHeaderFSpec=_headers/Assembly_Header.g4
+		uPHeaderFSpec=_headers/Processor_Header.g4
 
-	asmbHeaderFSpec=_headers/Assembly_Header.g4
-	uPHeaderFSpec=_headers/Processor_Header.g4
-
-	echo ""
-	echo ">>> asmbHeaderFSpec ${GrammerSource_DSpec}/${asmbHeaderFSpec}"
-	echo ">>> uPHeaderFSpec ${GrammerSource_DSpec}/${uPHeaderFSpec}"
-
-	asmbSourceFSpec=_assemblies/Assembly_${antlr_asmbVer}.g4
-	dirsSourceFSpec=_directives/Directives_${antlr_dirsVer}.g4
-	exprSourceFSpec=_expressions/Expressions_${antlr_exprVer}.g4
-	uPSourceFSpec=processors/_${antlr_uPFam}/${antlr_uP}_${antlr_uPVer}.g4
-
-	echo ""
-	echo ">>> asmbSourceFSpec ${GrammerSource_DSpec}/${asmbSourceFSpec}"
-	echo ">>> dirsSourceFSpec ${GrammerSource_DSpec}/${dirsSourceFSpec}"
-	echo ">>> exprSourceFSpec ${GrammerSource_DSpec}/${exprSourceFSpec}"
-	echo ">>> uPSourceFSpec ${GrammerSource_DSpec}/${uPSourceFSpec}"
+		if [[ -n "$BashUtils__verbose" ]]; then 
+			echo ""
+			echo ">>> asmbHeaderFSpec ${GrammerSource_DSpec}/${asmbHeaderFSpec}"
+			echo ">>> uPHeaderFSpec ${GrammerSource_DSpec}/${uPHeaderFSpec}"
+		fi
 
 
-	echo ""
+		asmbSourceFSpec=_assemblies/Assembly_${antlr_asmbVer_}.g4
+		dirsSourceFSpec=_directives/Directives_${antlr_dirsVer_}.g4
+		exprSourceFSpec=_expressions/Expressions_${antlr_exprVer_}.g4
+		uPSourceFSpec=processors/_${antlr_uPFam_}/${antlr_uP_}_${antlr_uPVer_}.g4
 
-    rm  -rf ${GrammerWorkspaceDSpec}/*
+		if [[ -n "$BashUtils__verbose" ]]; then 
+			echo ""
+			echo ">>> asmbSourceFSpec ${GrammerSource_DSpec}/${asmbSourceFSpec}"
+			echo ">>> dirsSourceFSpec ${GrammerSource_DSpec}/${dirsSourceFSpec}"
+			echo ">>> exprSourceFSpec ${GrammerSource_DSpec}/${exprSourceFSpec}"
+			echo ">>> uPSourceFSpec ${GrammerSource_DSpec}/${uPSourceFSpec}"
+		fi
 
-	##asmbTargetFSpec=${GrammerSource_DSpec}/_assemblies/Assembly_${antlr_asmbVer}.g4
-	##asmbTargetFSpec=${GrammerWorkspaceDSpec}/Assembly_${antlr_asmbVer}.g4
-	asmbTargetFSpec=Assembly.g4
-	echo ">>> asmbTargetFSpec ${GrammerWorkspaceDSpec}/${asmbTargetFSpec}"
+ 		echo "    scrubing workspace @${GrammerWorkspaceDSpec} ..."
+   		rm  -rf ${GrammerWorkspaceDSpec}/*
+
 	
+		asmbTargetFSpec=Assembly.g4
+
+		if [[ -n "$BashUtils__verbose" ]]; then 
+			echo ""
+			echo ">>> asmbTargetFSpec ${GrammerWorkspaceDSpec}/${asmbTargetFSpec}"
+		fi
 
 
-
-	cat  ${GrammerSource_DSpec}/${asmbHeaderFSpec}  >  ${GrammerWorkspaceDSpec}/${asmbTargetFSpec}
-	cat  ${GrammerSource_DSpec}/${dirsSourceFSpec}  >>  ${GrammerWorkspaceDSpec}/${asmbTargetFSpec}
-	cat  ${GrammerSource_DSpec}/${exprSourceFSpec}  >>  ${GrammerWorkspaceDSpec}/${asmbTargetFSpec}
-
-
-
-	##uPTargetFSpec=${GrammerSource_DSpec}/processors/_${antlr_uPFam}/${antlr_uP}_${antlr_uPVer}.g4
-	##uPTargetFSpec=${GrammerWorkspaceDSpec}/${antlr_uP}_${antlr_uPVer}.g4
-	uPTargetFSpec=${antlr_uP}_.g4
-	echo ">>> uPTargetFSpec ${GrammerWorkspaceDSpec}/${uPTargetFSpec}"
-
-	cat  ${GrammerSource_DSpec}/${uPHeaderFSpec}  >  ${GrammerWorkspaceDSpec}/${uPTargetFSpec}
-	cat  ${GrammerSource_DSpec}/${asmbSourceFSpec}  >>  ${GrammerWorkspaceDSpec}/${uPTargetFSpec}
-	cat  ${GrammerSource_DSpec}/${uPSourceFSpec}  >>  ${GrammerWorkspaceDSpec}/${uPTargetFSpec}
-	cat  ${GrammerSource_DSpec}/${dirsSourceFSpec}  >>  ${GrammerWorkspaceDSpec}/${uPTargetFSpec}
-	cat  ${GrammerSource_DSpec}/${exprSourceFSpec}  >>  ${GrammerWorkspaceDSpec}/${uPTargetFSpec}
-
-	sed  -i "s|\${uP}|${antlr_uP}|"  ${GrammerWorkspaceDSpec}/${uPTargetFSpec}
+		echo "    provisioning ANTLR Assembly.g4 @${GrammerWorkspaceDSpec}/${asmbTargetFSpec} ..."
+		cat  ${GrammerSource_DSpec}/${asmbHeaderFSpec}  >  ${GrammerWorkspaceDSpec}/${asmbTargetFSpec}
+		cat  ${GrammerSource_DSpec}/${dirsSourceFSpec}  >>  ${GrammerWorkspaceDSpec}/${asmbTargetFSpec}
+		cat  ${GrammerSource_DSpec}/${exprSourceFSpec}  >>  ${GrammerWorkspaceDSpec}/${asmbTargetFSpec}
 
 
+		uPTargetFSpec=${antlr_uP_}_.g4
+		
+		if [[ -n "$BashUtils__verbose" ]]; then 
+			echo ""
+			echo ">>> uPTargetFSpec ${GrammerWorkspaceDSpec}/${uPTargetFSpec}"
+		fi
 
-	##cp  ${asmbTargetFSpec}  ${GrammerWorkspaceDSpec}/Assembly.g4
-	java  -cp ${ANTLRTool_FSpec}  org.antlr.v4.Tool  -o "${GrammerWorkspaceDSpec}/xcom/retro/xa/antlr"  -package xcom.retro.xa.antlr  ${GrammerWorkspaceDSpec}/Assembly.g4
+		echo "    provisioning ANTLR uP @${GrammerWorkspaceDSpec}/${uPTargetFSpec} ..."
+		cat  ${GrammerSource_DSpec}/${uPHeaderFSpec}  >  ${GrammerWorkspaceDSpec}/${uPTargetFSpec}
+		cat  ${GrammerSource_DSpec}/${asmbSourceFSpec}  >>  ${GrammerWorkspaceDSpec}/${uPTargetFSpec}
+		cat  ${GrammerSource_DSpec}/${uPSourceFSpec}  >>  ${GrammerWorkspaceDSpec}/${uPTargetFSpec}
+		cat  ${GrammerSource_DSpec}/${dirsSourceFSpec}  >>  ${GrammerWorkspaceDSpec}/${uPTargetFSpec}
+		cat  ${GrammerSource_DSpec}/${exprSourceFSpec}  >>  ${GrammerWorkspaceDSpec}/${uPTargetFSpec}
 
-	##cp  ${uPTargetFSpec}  ${GrammerWorkspaceDSpec}/${antlr_uP}_.g4
-    java  -cp ${ANTLRTool_FSpec}  org.antlr.v4.Tool  -o "${GrammerWorkspaceDSpec}/xcom/retro/xa/antlr/processors/${antlr_uP}"  -package xcom.retro.xa.antlr.processors.${antlr_uP}  ${GrammerWorkspaceDSpec}/${antlr_uP}_.g4
+		sed  -i "s|\${uP}|${antlr_uP_}|"  ${GrammerWorkspaceDSpec}/${uPTargetFSpec}
+
+
+		echo "    generating Java sources @${GrammerWorkspaceDSpec}/xcom/retro/xa/antlr ..."
+		java  -cp ${ANTLRTool_FSpec}  org.antlr.v4.Tool  -o "${GrammerWorkspaceDSpec}/xcom/retro/xa/antlr"  -package xcom.retro.xa.antlr  ${GrammerWorkspaceDSpec}/Assembly.g4
+
+		echo "    generating Java sources @${GrammerWorkspaceDSpec}/xcom/retro/xa/antlr/processors/${antlr_uP_} ..."
+   	 	java  -cp ${ANTLRTool_FSpec}  org.antlr.v4.Tool  -o "${GrammerWorkspaceDSpec}/xcom/retro/xa/antlr/processors/${antlr_uP_}"  -package xcom.retro.xa.antlr.processors.${antlr_uP_}  ${GrammerWorkspaceDSpec}/${antlr_uP_}_.g4
+	fi
+
+
+	echo "done."

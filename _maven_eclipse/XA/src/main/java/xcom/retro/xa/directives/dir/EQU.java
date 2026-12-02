@@ -3,11 +3,12 @@
 package xcom.retro.xa.directives.dir ;
 
 
-import static xcom.retro.xa.Identifier.IdentifierTypes.* ;
+import static xcom.retro.xa.Identifier.IdentifierTypes.Value ;
 import static xcom.retro.xa.XA.logEvent ;
 import static xcom.retro.xa.assembly.AssemblyUtils.ASMB_formatQualifiedID ;
 import static xcom.retro.xa.assembly.AssemblyUtils.ASMB_parsedText ;
 
+import java.nio.ByteBuffer ;
 import java.util.Map ;
 
 import org.antlr.v4.runtime.ParserRuleContext ;
@@ -72,6 +73,6 @@ public class EQU implements iDirective {
 		logEvent(actx.$args(), actx.phase(), "EQU", "(EQU) {}: value: {}", this.getClass(), operand1_value) ;
 
 		_ids.get(_idFQN).value(operand1_value) ;
-		logEvent(actx.$args(), actx.phase(), "ids", "(ids) {}: update identifier-value: {}: {}", this.getClass(), _idFQN, _ids.get(_idFQN).value()) ;
+		logEvent(actx.$args(), actx.phase(), "ids", "(ids) {}: update identifier-value: {}: {}", this.getClass(), _idFQN, ByteBuffer.wrap(_ids.get(_idFQN).value()).getInt()) ;
 	}
 }

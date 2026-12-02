@@ -11,10 +11,13 @@ import java.util.Stack ;
 
 import org.antlr.v4.runtime.Lexer ;
 import org.antlr.v4.runtime.Parser ;
+import org.antlr.v4.runtime.tree.ParseTreeListener ;
 import org.apache.commons.cli.CommandLine ;
 
 import xcom.retro.xa.XA.AssemblyPhases ;
 import xcom.retro.xa.api.interfaces.iDirective ;
+import xcom.retro.xa.api.interfaces.iExtruder ;
+import xcom.retro.xa.api.interfaces.iProcessor ;
 import xcom.retro.xa.api.interfaces.iSource ;
 import xcom.retro.xa.directives.dir.MACRO ;
 import xcom.retro.xa.directives.dir.STRUCT ;
@@ -42,9 +45,6 @@ public class AssemblyContext {
 	Map<String, Object> decodedArgs ;
 	public Map<String, Object> decodedArgs() { return decodedArgs ; }
 
-	Map<String, iDirective> directives ;
-	public Map<String, iDirective> directives() { return directives ; }
-
 	int fn ;
 	public int fn() { return fn ; }
 	public AssemblyContext fn(final int fn) {
@@ -52,6 +52,11 @@ public class AssemblyContext {
 		return this ;
 	}
 
+	Map<String, iDirective> directives ;
+	public Map<String, iDirective> directives() { return directives ; }
+
+	Map<String, Class<Class<? extends iExtruder>>> extruders ;
+	public Map<String, Class<Class<? extends iExtruder>>> extruders() { return extruders ; }
 
 	Map<String, Identifier> identifiers = new HashMap<>() {};
 	public Map<String, Identifier> identifiers() { return identifiers ; }
@@ -77,6 +82,12 @@ public class AssemblyContext {
 
 	AssemblyPhases phase ;
 	public AssemblyPhases phase() { return phase ; }
+
+	ParseTreeListener processor ;
+	public ParseTreeListener processor() { return processor ; }
+
+	Map<String, Class<Class<? extends iProcessor>>> processors ;
+	public Map<String, Class<Class<? extends iProcessor>>> processors() { return processors ; }
 
 	Segment segment ;
 	public Segment segment() { return segment ; }

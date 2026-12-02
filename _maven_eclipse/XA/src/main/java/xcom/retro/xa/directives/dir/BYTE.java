@@ -33,7 +33,7 @@ public class BYTE implements iDirective {
 	@Override
 	public void parse(final ParserRuleContext pctx) {
 
-		Statement _stmt = actx.statement() ;
+		final Statement _stmt = actx.statement() ;
 		final Map<String, Operand> _operands = _stmt.operands() ;
 
 		int size = 0 ;
@@ -53,7 +53,7 @@ public class BYTE implements iDirective {
 	@Log
 	public void assemble() {
 
-		Statement _stmt = actx.statement() ;
+		final Statement _stmt = actx.statement() ;
 		final Map<String, Operand> _operands = _stmt.operands() ;
 
 		final byte[] bytes = _stmt.bytes() ;

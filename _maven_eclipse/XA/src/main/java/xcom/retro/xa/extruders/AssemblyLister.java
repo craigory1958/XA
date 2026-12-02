@@ -3,7 +3,8 @@
 package xcom.retro.xa.extruders ;
 
 
-import static xcom.retro.xa.Identifier.IdentifierTypes.* ;
+import static xcom.retro.xa.Identifier.IdentifierTypes.Label ;
+import static xcom.retro.xa.Identifier.IdentifierTypes.Value ;
 
 import java.io.PrintWriter ;
 import java.math.BigInteger ;
@@ -118,7 +119,7 @@ public class AssemblyLister implements iExtruder {
 							out.println() ;
 
 						if ( (b % 4) == 0 )
-							out.print(String.format(Strings.fillString(2 * maxLNColWidth + 7) + "%04X", _statement.loc() + b)) ;
+							out.print(String.format(Strings.fillString((2 * maxLNColWidth) + 7) + "%04X", _statement.loc() + b)) ;
 
 						out.print(String.format(" %02X", _statement.bytes()[b])) ;
 					}
@@ -129,7 +130,7 @@ public class AssemblyLister implements iExtruder {
 	}
 
 
-	int calcNeededMaxColWidth(int integer) {
+	int calcNeededMaxColWidth(final int integer) {
 		return (int) Math.floor(Math.log10(integer)) + 1 ;
 	}
 

@@ -185,13 +185,13 @@ public class AssemblyBaseListener implements AssemblyListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterScopedLabel(AssemblyParser.ScopedLabelContext ctx) { }
+	@Override public void enterLocalLabel(AssemblyParser.LocalLabelContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitScopedLabel(AssemblyParser.ScopedLabelContext ctx) { }
+	@Override public void exitLocalLabel(AssemblyParser.LocalLabelContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *

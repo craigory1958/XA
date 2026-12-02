@@ -17,7 +17,7 @@ import org.junit.Test ;
 
 
 public class AssemblyTest {
-	
+
 	static final String[] Empty_optArgs = {} ;
 
 
@@ -35,29 +35,29 @@ public class AssemblyTest {
 		this.desc = desc ;
 		this.srcFSpec = srcFSpec ;
 
-		this.optArgs = Empty_optArgs ;
-		this.dirSpec = FilenameUtils.getFullPath(this.getClass().getResource(srcFSpec).toURI().getPath()) ;
-		this.fSpec = FilenameUtils.getBaseName(FilenameUtils.getBaseName(srcFSpec)) ;
+		optArgs = Empty_optArgs ;
+		dirSpec = FilenameUtils.getFullPath(this.getClass().getResource(srcFSpec).toURI().getPath()) ;
+		fSpec = FilenameUtils.getBaseName(FilenameUtils.getBaseName(srcFSpec)) ;
 	}
 
 
-	public AssemblyTest(String desc, String srcFSpec, String... optArgs) throws Exception {
+	public AssemblyTest(final String desc, final String srcFSpec, final String... optArgs) throws Exception {
 
 		this.desc = desc ;
 		this.srcFSpec = srcFSpec ;
 		this.optArgs = optArgs ;
 
-		this.dirSpec = FilenameUtils.getFullPath(this.getClass().getResource(srcFSpec).toURI().getPath()) ;
-		this.fSpec = FilenameUtils.getBaseName(FilenameUtils.getBaseName(srcFSpec)) ;
+		dirSpec = FilenameUtils.getFullPath(this.getClass().getResource(srcFSpec).toURI().getPath()) ;
+		fSpec = FilenameUtils.getBaseName(FilenameUtils.getBaseName(srcFSpec)) ;
 	}
 
 
-	public void assemble(String asmArg, String[] optArgs) throws Exception {
+	public void assemble(final String asmArg, final String[] optArgs) throws Exception {
 
 		final String[] asmArgs = { asmArg } ;
 		final String[] srcArg = { dirSpec + srcFSpec } ;
 
-		String[] args = ArrayUtils.addAll(ArrayUtils.addAll(asmArgs, optArgs), srcArg) ;
+		final String[] args = ArrayUtils.addAll(ArrayUtils.addAll(asmArgs, optArgs), srcArg) ;
 
 		XA.main(args) ;
 	}
@@ -66,19 +66,19 @@ public class AssemblyTest {
 	@Test
 	public void assembleBinaryTest() throws Exception {
 
-		String extension = ".bin" ;
-		String expectedFSpec = dirSpec + fSpec + ".expected" + extension ;
-		String actualFSpec = dirSpec + fSpec + extension ;
+		final String extension = ".bin" ;
+		final String expectedFSpec = dirSpec + fSpec + ".expected" + extension ;
+		final String actualFSpec = dirSpec + fSpec + extension ;
 
 		if ( new File(expectedFSpec).exists() ) {
 
 			assemble("-b", optArgs) ;
 
-			boolean equal = compareFileContentIgnoreEOL(expectedFSpec, actualFSpec) ;
+			final boolean equal = compareFileContentIgnoreEOL(expectedFSpec, actualFSpec) ;
 
 			if ( equal )
 				assertTrue(equal) ;
-			
+
 			else {
 				final String expected = FileUtils.readFileToString(new File(expectedFSpec), StandardCharsets.UTF_8) ;
 				final String actual = FileUtils.readFileToString(new File(actualFSpec), StandardCharsets.UTF_8) ;
@@ -92,19 +92,19 @@ public class AssemblyTest {
 	@Test
 	public void assembleListingTest() throws Exception {
 
-		String extension = ".lis" ;
-		String expectedFSpec = dirSpec + fSpec + ".expected" + extension ;
-		String actualFSpec = dirSpec + fSpec + extension ;
+		final String extension = ".lis" ;
+		final String expectedFSpec = dirSpec + fSpec + ".expected" + extension ;
+		final String actualFSpec = dirSpec + fSpec + extension ;
 
 		if ( new File(expectedFSpec).exists() ) {
 
 			assemble("-l", optArgs) ;
 
-			boolean equal = compareFileContentIgnoreEOL(expectedFSpec, actualFSpec) ;
+			final boolean equal = compareFileContentIgnoreEOL(expectedFSpec, actualFSpec) ;
 
 			if ( equal )
 				assertTrue(equal) ;
-			
+
 			else {
 				final String expected = FileUtils.readFileToString(new File(expectedFSpec), StandardCharsets.UTF_8) ;
 				final String actual = FileUtils.readFileToString(new File(actualFSpec), StandardCharsets.UTF_8) ;
@@ -118,19 +118,19 @@ public class AssemblyTest {
 	@Test
 	public void assembleCrossReferenceTest() throws Exception {
 
-		String extension = ".xref" ;
-		String expectedFSpec = dirSpec + fSpec + ".expected" + extension ;
-		String actualFSpec = dirSpec + fSpec + extension ;
+		final String extension = ".xref" ;
+		final String expectedFSpec = dirSpec + fSpec + ".expected" + extension ;
+		final String actualFSpec = dirSpec + fSpec + extension ;
 
 		if ( new File(expectedFSpec).exists() ) {
 
 			assemble("-x", optArgs) ;
 
-			boolean equal = compareFileContentIgnoreEOL(expectedFSpec, actualFSpec) ;
+			final boolean equal = compareFileContentIgnoreEOL(expectedFSpec, actualFSpec) ;
 
 			if ( equal )
 				assertTrue(equal) ;
-			
+
 			else {
 				final String expected = FileUtils.readFileToString(new File(expectedFSpec), StandardCharsets.UTF_8) ;
 				final String actual = FileUtils.readFileToString(new File(actualFSpec), StandardCharsets.UTF_8) ;
@@ -141,7 +141,7 @@ public class AssemblyTest {
 	}
 
 
-	public static boolean compareFileContentIgnoreEOL(String file1, String file2) throws IOException {
+	public static boolean compareFileContentIgnoreEOL(final String file1, final String file2) throws IOException {
 		return FileUtils.contentEqualsIgnoreEOL(new File(file1), new File(file2), StandardCharsets.UTF_8.displayName()) ;
 	}
 }

@@ -46,7 +46,7 @@ public class Statement {
 	}
 
 	/**
-	 * 
+	 *
 	 */
 	ByteBlock block ;
 	public ByteBlock block() { return block ; }
@@ -68,7 +68,7 @@ public class Statement {
 	public Integer fn() { return fn ; }
 
 	/**
-	 * 
+	 *
 	 */
 	Identifier label ;
 	public Identifier label() { return label ; }
@@ -110,13 +110,13 @@ public class Statement {
 	public int loc() { return loc ; }
 
 	/**
-	 * 
+	 *
 	 */
 	Map<String, Parameter> parameters ;
 	public Map<String, Parameter> parameters() { return parameters ; }
 
 	/**
-	 * 
+	 *
 	 */
 	ParserRuleContext pctx ;
 	public ParserRuleContext pctx() { return pctx ; }

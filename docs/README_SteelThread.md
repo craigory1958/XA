@@ -1,13 +1,35 @@
 
 
+
+Steal Thread Overview:
+
+* STDLIB_Example.a65 is assembled by XA.
+  * Library
+  * Identifier scope
+  * Macro
+  * Pass label into macro
+  * Forward referenced label
+
+* The assembled code is loaded into an online 6502 emulator (https://www.masswerk.at/6502/).
+
+
+
+
+
+
+
+
+
+https://www.masswerk.at/6502/
+
 ```
 ;
 ;   Label           OPC     Operand/Arg(s)
 ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;
 ;
-											
+
                .include     "STDLIB.a65", list=.list
-											
+
                .include     "STDLIB.def.a65", as=.STDL, list=.list
 
                    .STDL:.DECLARE   .STDL:V1, list=.list
@@ -21,6 +43,7 @@
         @eopb
 
                     NOP                 ; Execution returns here
+                    BRK                 ; Halt execution
 
 
                .align    0x0F
@@ -30,12 +53,6 @@
 
                    .STDL:.RTSWPB    list=.list
 
-                    NOP                 ; Body of subroutine
-
-                   .STDL:.RTSWPB    list=.list
-
-
-                    NOP
 ```
 
 

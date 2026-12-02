@@ -3,8 +3,8 @@
 package xcom.retro.xa.assembly ;
 
 
+import static xcom.retro.xa.Identifier.IdentifierTypes.Label ;
 import static xcom.retro.xa.XA.logEvent ;
-import static xcom.retro.xa.Identifier.IdentifierTypes.* ;
 import static xcom.retro.xa.assembly.AssemblyUtils.ASMB_formatGeneratedID ;
 import static xcom.retro.xa.assembly.AssemblyUtils.ASMB_formatQualifiedID ;
 import static xcom.retro.xa.assembly.AssemblyUtils.ASMB_formatScopedID ;
@@ -15,6 +15,7 @@ import static xcom.retro.xa.assembly.AssemblyUtils.ASMB_trimToContextName ;
 import static xcom.retro.xa.directives.DirectiveUtils.DIRS_parseDirective ;
 import static xcom.retro.xa.expressions.ExpressionUtils.EXPR_buildArgumentExpressionTree ;
 
+import java.nio.ByteBuffer ;
 import java.util.Map ;
 
 import org.antlr.v4.runtime.ParserRuleContext ;
@@ -47,7 +48,7 @@ public class AssemblyListener extends AssemblyBaseListener {
 	//@formatter:off
 
 	/**
-	 * 
+	 *
 	 */
 	AssemblyContext actx ;
 	public AssemblyContext actx() { return actx ; }
@@ -220,7 +221,7 @@ public class AssemblyListener extends AssemblyBaseListener {
 			logEvent(actx.$args(), actx.phase(), "ids", "(ids) {}: set identifier-origin: {}: {}", this.getClass(), idFQN, _ids.get(idFQN).origin().ln()) ;
 
 			_ids.get(idFQN).value(actx.segment().loc()) ;
-			logEvent(actx.$args(), actx.phase(), "ids", "(ids) {}: set identifier-value: {}: {}", this.getClass(), idFQN, _ids.get(idFQN).value()) ;
+			logEvent(actx.$args(), actx.phase(), "ids", "(ids) {}: set identifier-value: {}: {}", this.getClass(), idFQN, ByteBuffer.wrap(_ids.get(idFQN).value()).getInt()) ;
 		}
 	}
 }

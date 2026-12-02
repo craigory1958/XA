@@ -328,15 +328,15 @@ public interface MOS6502_Listener extends ParseTreeListener {
 	 */
 	void exitLabel(MOS6502_Parser.LabelContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MOS6502_Parser#scopedLabel}.
+	 * Enter a parse tree produced by {@link MOS6502_Parser#localLabel}.
 	 * @param ctx the parse tree
 	 */
-	void enterScopedLabel(MOS6502_Parser.ScopedLabelContext ctx);
+	void enterLocalLabel(MOS6502_Parser.LocalLabelContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MOS6502_Parser#scopedLabel}.
+	 * Exit a parse tree produced by {@link MOS6502_Parser#localLabel}.
 	 * @param ctx the parse tree
 	 */
-	void exitScopedLabel(MOS6502_Parser.ScopedLabelContext ctx);
+	void exitLocalLabel(MOS6502_Parser.LocalLabelContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link MOS6502_Parser#expr}.
 	 * @param ctx the parse tree
