@@ -55,15 +55,65 @@ https://www.masswerk.at/6502/
 
 ```
 
+```
+
+    .org=$0200
+
+     JSR mySub
+    .WORD eopb-1
+    .BYTE $00
+    .WORD $FFF
+eopb
+
+     NOP
+     BRK
+
+
+    .org=$0210
+
+mySub
+     NOP
+
+     PLA
+     TAY
+     PLA
+     TAX
+     INY
+     STY rap
+     BNE ne-1
+     INX
+ne
+     STX rap+1
+     LDY #$01
+     LDA (rap),Y
+     PHA
+     DEY
+     LDA (rap),Y
+     PHA
+     RTS
+
+
+    .org=$0000
+
+rap .WORD $FFFF
+
+```
+
+```
+0000 FF.FF.
+0200 20.10.02.07.02.00.FF.FF.EA.00.
+020D EA.68.A8.68.AA.88.8C.00.00.D0.01.CA.8E.01.00.A0.01.B1.00.48.88.B1.00.48.
+0225 60.
+```
 
 ```
 LOC   CODE         LABEL         INSTRUCTION
 
 0200                             * = $0200                      ┌──────────────────────────────────────────────────────────┐
 0200  20 10 02                   JSR $0210                      │                                                          │
-0203  07 02                      .WORD $0207                    │   LOC  CODE      INSTRUCTION   |AC XR YR SP|-NV-DIZC|#   │
-0205  00                         .BYTE $00                      │                                                          │
-0206  FF 0F                      .WORD $0FFF                    │   0200 20 10 02  JSR $0210     |00 00 00 FD|-00-0110|6   │
+0203  07 02                     .WORD $0207                     │   LOC  CODE      INSTRUCTION   |AC XR YR SP|-NV-DIZC|#   │
+0205  00                        .BYTE $00                       │                                                          │
+0206  FF 0F                     .WORD $0FFF                     │   0200 20 10 02  JSR $0210     |00 00 00 FD|-00-0110|6   │
 0208               EOPB                                         │   0210 EA        NOP           |00 00 00 FD|-00-0110|2   │
 0208  EA                         NOP                            │   0211 68        PLA           |02 00 00 FE|-00-0100|4   │
 0209  00                         BRK                            │   0212 A8        TAY           |02 00 02 FE|-00-0100|2   │
@@ -88,6 +138,5 @@ LOC   CODE         LABEL         INSTRUCTION
 0225  48                         PHA
 0226  60                         RTS
 0000                             * = $0000
-0000  FF FF        RAP           .WORD $FFFF
-
+0000  FF FF        RAP          .WORD $FFFF
 ```

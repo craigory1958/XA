@@ -3,7 +3,6 @@
 package xcom.retro.xa ;
 
 
-import java.util.Arrays ;
 import java.util.Map ;
 import java.util.Properties ;
 
@@ -14,7 +13,6 @@ import org.apache.commons.io.FilenameUtils ;
 import org.apache.commons.lang3.StringUtils ;
 import org.slf4j.Logger ;
 
-import xcom.retro.xa.api.annotations.aProcessor ;
 import xcom.utils4j.CLArgs ;
 import xcom.utils4j.logging.aspects.api.annotations.Log ;
 
@@ -123,27 +121,23 @@ public class XA$Args extends Tool$Args {
 	}
 
 
-//	public String decodeArg_list(final CLArgs $args, final Map<String, Object> decodedArgs, final CommandLine cmd, final Properties props, final Map<String, Object> ctx,
-//	final Logger logger) {
-//
-//		if ( cmd.hasOption($ArgLong_List) ) {
-//
-//			final String list = StringUtils.trimToEmpty(cmd.getOptionValue($ArgLong_List)) ;
-//
-//			if ( list.isEmpty() ) {
-//				final String srcDSpec = FilenameUtils.getFullPath(srcFSpec) ;
-//				final String srcFNSpec = FilenameUtils.getName(srcFSpec) ;
-//				final String[] srcFNParts = srcFNSpec.split("\\.") ;
-//
-//				decodedArgs.put($ArgLong_List, srcDSpec + srcFNParts[0] + ".lis") ;
-//			}
-//			else
-//				decodedArgs.put($ArgLong_List, list) ;
-//		}
-//
-//
-//		return decodedArgs ;
-//	}
+	public String decodeArg_list(final CLArgs $args, final Map<String, Object> decodedArgs, final CommandLine cmd, final Properties props, final Map<String, Object> ctx,
+	final Logger logger) {
+
+		final String list = StringUtils.trimToEmpty(cmd.getOptionValue($ArgLong_List)) ;
+
+		if ( list.isEmpty() ) {
+			final String srcFSpec = cmd.getOptionValue($ArgLong_Source) ;
+			final String srcDSpec = FilenameUtils.getFullPath(srcFSpec) ;
+			final String srcFNSpec = FilenameUtils.getName(srcFSpec) ;
+			final String[] srcFNParts = srcFNSpec.split("\\.") ;
+
+			return srcDSpec + srcFNParts[0] + ".lis" ;
+		}
+
+
+		return list ;
+	}
 
 
 	public String decodeArg_processor(final CLArgs $args, final Map<String, Object> decodedArgs, final CommandLine cmd, final Properties props,
@@ -153,64 +147,47 @@ public class XA$Args extends Tool$Args {
 	}
 
 
-	@SuppressWarnings("unchecked")
 	public String decodeArg_source(final CLArgs $args, final Map<String, Object> decodedArgs, final CommandLine cmd, final Properties props,
 			final Map<String, Object> ctx, final Logger logger) {
 
-		final String srcFSpec = cmd.getOptionValue($ArgLong_Source) ;
-		final Map<String, aProcessor> srcFNExts = (Map<String, aProcessor>) ctx.get("$srcFNExts") ;
+		final String source = cmd.getOptionValue($ArgLong_Source) ;
 
 
-		if ( StringUtils.trimToEmpty(srcFSpec).isEmpty() )
+		if ( StringUtils.trimToEmpty(source).isEmpty() )
 			throw new IllegalArgumentException("Must specify source file for assembly.") ;
 
-		if ( FilenameUtils.getName(srcFSpec).isEmpty() || FilenameUtils.getBaseName(srcFSpec).isEmpty() || FilenameUtils.getExtension(srcFSpec).isEmpty() )
+		if ( FilenameUtils.getName(source).isEmpty() || FilenameUtils.getBaseName(source).isEmpty() || FilenameUtils.getExtension(source).isEmpty() )
 			throw new IllegalArgumentException("") ;
 
 
-//		if ( !cmd.hasOption($ArgLong_Processor) ) {
-//
-//			final String srcFNExt = FilenameUtils.getExtension(srcFSpec) ;
-//			final String processor = (srcFNExts.containsKey(srcFNExt.toLowerCase()) //
-//					? srcFNExts.get(srcFNExt.toLowerCase()).listener().getSimpleName() //
-//					: props.getProperty("XA.processor.default") //
-//			) ;
-//
-//			return processor ;
-//		}
-
-
-		return srcFSpec ;
+		return source ;
 	}
 
 
-//	public String decodeArg_xref(final CLArgs $args, final Map<String, Object> decodedArgs, final CommandLine cmd, final Properties props, final Map<String, Object> ctx,
-//	final Logger logger) {
-//
-//		if ( cmd.hasOption($ArgLong_XRef) ) {
-//			final String list = StringUtils.trimToEmpty(cmd.getOptionValue($ArgLong_XRef)) ;
-//
-//			if ( list.isEmpty() ) {
-//				final String srcDSpec = FilenameUtils.getFullPath(srcFSpec) ;
-//				final String srcFNSpec = FilenameUtils.getName(srcFSpec) ;
-//				final String[] srcFNParts = srcFNSpec.split("\\.") ;
-//
-//				decodedArgs.put($ArgLong_XRef, srcDSpec + srcFNParts[0] + ".xref") ;
-//			}
-//			else
-//				decodedArgs.put($ArgLong_XRef, list) ;
-//		}
-//
-//
-//		return decodedArgs ;
-//	}
+	public String decodeArg_xref(final CLArgs $args, final Map<String, Object> decodedArgs, final CommandLine cmd, final Properties props, final Map<String, Object> ctx,
+	final Logger logger) {
+
+		final String xref = StringUtils.trimToEmpty(cmd.getOptionValue($ArgLong_XRef)) ;
+
+		if ( xref.isEmpty() ) {
+			final String srcFSpec = cmd.getOptionValue($ArgLong_Source) ;
+			final String srcDSpec = FilenameUtils.getFullPath(srcFSpec) ;
+			final String srcFNSpec = FilenameUtils.getName(srcFSpec) ;
+			final String[] srcFNParts = srcFNSpec.split("\\.") ;
+
+			return srcDSpec + srcFNParts[0] + ".lis" ;
+		}
+
+
+		return xref ;
+	}
 
 
 	//
 	//
 	//
 
-	public static Map<String, Object> decodeMiscArgs(final Map<String, Object> decodedArgs, final CommandLine cmd, final Properties props, final Map<String, Object> ctx,
+	public static Map<String, Object> decodeMiscArgs(final CLArgs $args, final Map<String, Object> decodedArgs, final CommandLine cmd, final Properties props, final Map<String, Object> ctx,
 			final Logger logger) {
 
 //		decodedArgs.put($ArgLong_Processor, decodeMiscArg_processor(decodedArgs, cmd, props, ctx, logger)) ;
@@ -219,9 +196,9 @@ public class XA$Args extends Tool$Args {
 	}
 
 
-	static String decodeMiscArg_processor(final Map<String, Object> decodedArgs, final CommandLine cmd, final Properties props, final Map<String, Object> ctx,
-			final Logger logger) {
-
+//	static String decodeMiscArg_processor(final Map<String, Object> decodedArgs, final CommandLine cmd, final Properties props, final Map<String, Object> ctx,
+//			final Logger logger) {
+//
 //		if ( !StringUtils.trimToEmpty(cmd.getOptionValue($ArgLong_Provision)).isEmpty() )
 //			return StringUtils.trimToEmpty(cmd.getOptionValue($ArgLong_Provision)) ;
 //
@@ -229,6 +206,5 @@ public class XA$Args extends Tool$Args {
 //		String builds = (String) decodedArgs.get($ArgLong_Builds) ;
 //
 //		return builds.substring(0, builds.indexOf((String) props.get($Prop_ProvisionBuildsFolder)) - 1) ;
-		return null ;
-	}
+//	}
 }

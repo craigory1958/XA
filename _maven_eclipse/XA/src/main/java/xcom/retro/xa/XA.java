@@ -347,6 +347,8 @@ public class XA {
 		final CommandLine $cmd = CLArgs.parseCommandLine(_args, CommandLineOptions, $props, ExitOnHelpOrVersion, Console) ;
 		final XA$Args $args = new XA$Args($cmd, $props, args, Console) ;
 
+		final Map<String, Object> $ctx = new HashMap<>() ;
+		Map<String, Object> $decodedArgs = $args.decodeCommandLine($args, CommandLineOptions, $props, $ctx, ExitOnHelpOrVersion, Console) ;
 
 		//
 
@@ -354,7 +356,7 @@ public class XA {
 		Map<String, Class<Class<? extends iExtruder>>> $extruders = null ;
 		Map<String, iDirective> $directives = null ;
 
-		final Map<String, Object> $ctx = new HashMap<>() ;
+//		final Map<String, Object> $ctx = new HashMap<>() ;
 		final AssemblyContext $actx = new AssemblyContext() ;
 
 		final LoggingEventBuilder _initLogger = getEventLogger($args, "init") ;
@@ -391,12 +393,12 @@ public class XA {
 		}
 
 
-		Map<String, Object> $decodedArgs = $args.decodeCommandLine($args, CommandLineOptions, $props, $ctx, ExitOnHelpOrVersion, Console) ;
+//		Map<String, Object> $decodedArgs = $args.decodeCommandLine($args, CommandLineOptions, $props, $ctx, ExitOnHelpOrVersion, Console) ;
 
 
 		// Decode misc. arguments ...
 
-		$decodedArgs = XA$Args.decodeMiscArgs($decodedArgs, $cmd, $props, $ctx, Console) ;
+		$decodedArgs = XA$Args.decodeMiscArgs($args, $decodedArgs, $cmd, $props, $ctx, Console) ;
 
 		logEvent($args, Init, "init", "(init) {}: props: {}", XA.class, $props) ;
 		logEvent($args, Init, "init", "(init) {}: args: {}", XA.class, Arrays.asList(_args)) ;
