@@ -1,0 +1,29 @@
+
+
+;
+;   Label           OPC     Operand/Arg(s)
+;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;
+;
+
+               .include  "_STDLIB.def.a65", as=.STDL
+
+                   .STDL:.DECLARE   .STDL:V1
+
+
+               .org      $0200
+
+                   .STDL:.JSRWPB    mySub, @eopb, list=.list
+        argA       .byte    $00
+        argB       .word    $FFFF
+        @eopb
+
+                    NOP                 ; Execution returns here
+                    BRK
+
+
+               .align    0x0F
+
+    mySub
+                    NOP                 ; Body of subroutine
+
+                   .STDL:.RTSWPB    list=.list

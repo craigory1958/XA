@@ -28,11 +28,11 @@ https://www.masswerk.at/6502/
 ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;
 ;
 
-               .include     "STDLIB.a65", list=.list
+               .include     "STDLIB.a65"
 
-               .include     "STDLIB.def.a65", as=.STDL, list=.list
+               .include     "STDLIB.def.a65", as=.STDL
 
-                   .STDL:.DECLARE   .STDL:V1, list=.list
+                   .STDL:.DECLARE   .STDL:V1
 
 
                .org      $0200
@@ -104,6 +104,15 @@ rap .WORD $FFFF
 0200 20.10.02.07.02.00.FF.FF.EA.00.
 020D EA.68.A8.68.AA.88.8C.00.00.D0.01.CA.8E.01.00.A0.01.B1.00.48.88.B1.00.48.
 0225 60.
+```
+
+```
+20 10 02 07 02 00 FF FF
+EA 00 FF FF FF FF FF FF
+EA 68 A8 68 AA 88 8C 00
+00 D0 01 CA 8E 01 00 A0
+01 B1 00 48 88 B1 00 48
+60 FF FF FF FF FF FF FF
 ```
 
 ```
