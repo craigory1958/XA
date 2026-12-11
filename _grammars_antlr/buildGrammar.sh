@@ -18,15 +18,14 @@
     antlr_asmbVer_="${_args[3]}"
     antlr_dirsVer_="${_args[4]}"
     antlr_exprVer_="${_args[5]}"
-    #antlr_cmd_="${_args[6]}"
 
 
     ProjectBase_PSpec="${_cwgBase__Home}"
     ANTLRTool_FSpec="${_cwgBase}/Eclipse/antlr-4.13.2-complete.jar"
 
-    GrammerSource_DSpec="${ProjectBase_PSpec}/Computer-Architecture/Retro-Computing/XA/grammars"
+    GrammerSource_DSpec="${ProjectBase_PSpec}/Computer-Architecture/Retro-Computing/XA/__grammars"
     GrammerCompileDSpec="${ProjectBase_PSpec}/Computer-Architecture/Retro-Computing/XA/__eclipse/XA/target/generated-sources/antlr4"
-    GrammerWorkspaceDSpec="${ProjectBase_PSpec}/Computer-Architecture/Retro-Computing/XA/grammars/__workspace"
+    GrammerWorkspaceDSpec="${ProjectBase_PSpec}/Computer-Architecture/Retro-Computing/XA/__grammars/__workspace"
 
 
     bashParmRead=false
@@ -213,27 +212,6 @@
     fi
 
 
-    #if [[ -n "${antlr_uPFam_}" && -z "${antlr_cmd_}" ]] ;  then
-    #
-    #	antlr_cmd_Default="B"
-    #
-    #	echo ""
-    #	echo "[B] Build"
-    #	echo "[C] Compile"
-    #	echo "[D] Deploy"
-    #	echo "[K] Clean"
-    #
-    #	read -p "Command [${antlr_cmd_Default}]: " antlr_cmd_
-    #	bashParmRead=true
-    #
-    #	if [[ -z "${antlr_cmd_}" ]] ;  then antlr_cmd_=${antlr_cmd_Default} ;  fi
-    #	if [[ "${antlr_cmd_^^}" == "B" ]] ;  then antlr_cmd_="BUILD" ;  fi
-    #	if [[ "${antlr_cmd_^^}" == "C" ]] ;  then antlr_cmd_="COMPILE" ;  fi
-    #	if [[ "${antlr_cmd_^^}" == "D" ]] ;  then antlr_cmd_="DEPLOY" ;  fi
-    #	if [[ "${antlr_cmd_^^}" == "K" ]] ;  then antlr_cmd_="CLEAN" ;  fi
-    #fi
-
-
     if [[ -n "${antlr_uPFam_}" ]] ;  then
 
         echo ""
@@ -242,8 +220,7 @@
         echo "          uP Ver: ${antlr_uPVer_}"
         echo "    Assembly Ver: ${antlr_asmbVer_}"
         echo "  Directives Ver: ${antlr_dirsVer_}"
-        #echo " Expressions Ver: ${antlr_exprVer_}"
-        echo "         Command: ${antlr_cmd_}"
+        echo " Expressions Ver: ${antlr_exprVer_}"
         echo ""
     fi
 
