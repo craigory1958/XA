@@ -42,8 +42,8 @@ public class AssemblyContext {
 
 	CommandLine cmd ;
 
-	Map<String, Object> decodedArgs ;
-	public Map<String, Object> decodedArgs() { return decodedArgs ; }
+//	Map<String, Object> decodedArgs ;
+//	public Map<String, Object> decodedArgs() { return decodedArgs ; }
 
 	int fn ;
 	public int fn() { return fn ; }

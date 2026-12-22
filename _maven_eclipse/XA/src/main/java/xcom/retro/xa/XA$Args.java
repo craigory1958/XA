@@ -79,6 +79,10 @@ public class XA$Args extends Tool$Args {
 	}
 
 
+	//
+	//
+	//
+
 	public XA$Args(final CommandLine cmd, final Properties props, final String[] args, final Logger logger) {
 		super(cmd, props, args, logger) ;
 	}
@@ -89,7 +93,7 @@ public class XA$Args extends Tool$Args {
 	//
 
 
-	public String decodeArg_binary(final CLArgs $args, final Map<String, Object> decodedArgs, final CommandLine cmd, final Properties props,
+	public String decodeArg_binary(final CLArgs $args, final CommandLine cmd, final Properties props,
 			final Map<String, Object> ctx, final Logger logger) {
 
 		final String bin = StringUtils.trimToEmpty(cmd.getOptionValue($ArgLong_Binary)) ;
@@ -108,7 +112,7 @@ public class XA$Args extends Tool$Args {
 	}
 
 
-	public String decodeArg_format(final CLArgs $args, final Map<String, Object> decodedArgs, final CommandLine cmd, final Properties props,
+	public String decodeArg_format(final CLArgs $args, final CommandLine cmd, final Properties props,
 			final Map<String, Object> ctx, final Logger logger) {
 
 		String format = StringUtils.trimToEmpty(cmd.getOptionValue($ArgLong_Format)) ;
@@ -121,8 +125,8 @@ public class XA$Args extends Tool$Args {
 	}
 
 
-	public String decodeArg_list(final CLArgs $args, final Map<String, Object> decodedArgs, final CommandLine cmd, final Properties props, final Map<String, Object> ctx,
-	final Logger logger) {
+	public String decodeArg_list(final CLArgs $args, final CommandLine cmd, final Properties props,
+			final Map<String, Object> ctx, final Logger logger) {
 
 		final String list = StringUtils.trimToEmpty(cmd.getOptionValue($ArgLong_List)) ;
 
@@ -140,14 +144,14 @@ public class XA$Args extends Tool$Args {
 	}
 
 
-	public String decodeArg_processor(final CLArgs $args, final Map<String, Object> decodedArgs, final CommandLine cmd, final Properties props,
+	public String decodeArg_processor(final CLArgs $args, final CommandLine cmd, final Properties props,
 			final Map<String, Object> ctx, final Logger logger) {
 
 		return StringUtils.trimToEmpty(cmd.getOptionValue($ArgLong_Processor)) ;
 	}
 
 
-	public String decodeArg_source(final CLArgs $args, final Map<String, Object> decodedArgs, final CommandLine cmd, final Properties props,
+	public String decodeArg_source(final CLArgs $args, final CommandLine cmd, final Properties props,
 			final Map<String, Object> ctx, final Logger logger) {
 
 		final String source = cmd.getOptionValue($ArgLong_Source) ;
@@ -164,8 +168,8 @@ public class XA$Args extends Tool$Args {
 	}
 
 
-	public String decodeArg_xref(final CLArgs $args, final Map<String, Object> decodedArgs, final CommandLine cmd, final Properties props, final Map<String, Object> ctx,
-	final Logger logger) {
+	public String decodeArg_xref(final CLArgs $args, final CommandLine cmd, final Properties props,
+			final Map<String, Object> ctx, final Logger logger) {
 
 		final String xref = StringUtils.trimToEmpty(cmd.getOptionValue($ArgLong_XRef)) ;
 
@@ -187,12 +191,11 @@ public class XA$Args extends Tool$Args {
 	//
 	//
 
-	public static Map<String, Object> decodeMiscArgs(final CLArgs $args, final Map<String, Object> decodedArgs, final CommandLine cmd, final Properties props, final Map<String, Object> ctx,
-			final Logger logger) {
+	public static void decodeMiscArgs(final CLArgs $args, final CommandLine cmd, final Properties props,
+			final Map<String, Object> ctx, final Logger logger) {
 
 //		decodedArgs.put($ArgLong_Processor, decodeMiscArg_processor(decodedArgs, cmd, props, ctx, logger)) ;
 
-		return decodedArgs ;
 	}
 
 

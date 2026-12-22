@@ -92,13 +92,12 @@ public class XA {
 	protected XA() {}
 
 
-	public XA(final AssemblyContext actx, final CommandLine cmd, final XA$Args $args, final Map<String, Object> decoded, final Properties props) {
+	public XA(final AssemblyContext actx, final CommandLine cmd, final XA$Args $args, final Properties props) {
 
 		this.actx = actx ;
 
 		this.actx.cmd = cmd ;
 		this.actx.$args = $args ;
-		this.actx.decodedArgs = decoded ;
 
 		this.props = props ;
 	}
@@ -113,7 +112,7 @@ public class XA {
 		actx.phase = Init ;
 
 		{
-			final aProcessor processor = actx.processors.get(actx.decodedArgs.get($ArgLong_Processor)).getAnnotation(aProcessor.class) ;
+			final aProcessor processor = actx.processors.get(actx.$args().decodedArgs().get($ArgLong_Processor)).getAnnotation(aProcessor.class) ;
 
 			final Class<? extends Lexer> lexerClass = Reflection.type(processor.lexar().getName()).loadAs(Lexer.class) ;
 			actx.lexer = Reflection.constructor().withParameterTypes(CharStream.class).in(lexerClass).newInstance(CharStreams.fromString("")) ;
@@ -142,7 +141,7 @@ public class XA {
 		actx.segments.put("<default>", new Segment("<default>")) ;
 		actx.segment = actx.segments.get("<default>") ;
 
-		actx.sources.add(new FileSource(actx.sources.size(), (String) actx.decodedArgs.get("source"), actx.list(), actx.segments.get("<default>"))) ;
+		actx.sources.add(new FileSource(actx.sources.size(), (String) actx.$args().decodedArgs().get("source"), actx.list(), actx.segments.get("<default>"))) ;
 		actx.source.push(Lists.last(actx.sources)) ;
 		final ParseTreeWalker walker = new ParseTreeWalker() ;
 
@@ -258,17 +257,17 @@ public class XA {
 
 		if ( actx.cmd.hasOption($ArgLong_Binary) ) {
 
-			final String extruderClassname = actx.extruders.get(actx.decodedArgs.get($ArgLong_Format)).getName() ;
+			final String extruderClassname = actx.extruders.get(actx.$args().decodedArgs().get($ArgLong_Format)).getName() ;
 			final Class<? extends iExtruder> extruderClass = Reflection.type(extruderClassname).loadAs(iExtruder.class) ;
 			final iExtruder extruder = Reflection.constructor().in(extruderClass).newInstance() ;
 
-			try ( FileWriter fileWriter = new FileWriter((String) actx.decodedArgs.get($ArgLong_Binary)); PrintWriter out = new PrintWriter(fileWriter); ) {
+			try ( FileWriter fileWriter = new FileWriter((String) actx.$args().decodedArgs().get($ArgLong_Binary)); PrintWriter out = new PrintWriter(fileWriter); ) {
 				extruder.extrude(out, actx) ;
 			}
 
 			Console.info("") ;
-			Console.info((String) actx.decodedArgs.get($ArgLong_Binary)) ;
-			Console.info(FileUtils.readFileToString(new File((String) actx.decodedArgs.get($ArgLong_Binary)), Charset.defaultCharset())) ;
+			Console.info((String) actx.$args().decodedArgs().get($ArgLong_Binary)) ;
+			Console.info(FileUtils.readFileToString(new File((String) actx.$args().decodedArgs().get($ArgLong_Binary)), Charset.defaultCharset())) ;
 		}
 
 
@@ -287,13 +286,13 @@ public class XA {
 			final Class<? extends iExtruder> extruderClass = Reflection.type(extruderClassname).loadAs(iExtruder.class) ;
 			final iExtruder lister = Reflection.constructor().in(extruderClass).newInstance() ;
 
-			try ( FileWriter fileWriter = new FileWriter((String) actx.decodedArgs.get($ArgLong_List)); PrintWriter out = new PrintWriter(fileWriter); ) {
+			try ( FileWriter fileWriter = new FileWriter((String) actx.$args().decodedArgs().get($ArgLong_List)); PrintWriter out = new PrintWriter(fileWriter); ) {
 				lister.extrude(out, actx) ;
 			}
 
 			Console.info("") ;
-			Console.info((String) actx.decodedArgs.get($ArgLong_List)) ;
-			Console.info(FileUtils.readFileToString(new File((String) actx.decodedArgs.get($ArgLong_List)), Charset.defaultCharset())) ;
+			Console.info((String) actx.$args().decodedArgs().get($ArgLong_List)) ;
+			Console.info(FileUtils.readFileToString(new File((String) actx.$args().decodedArgs().get($ArgLong_List)), Charset.defaultCharset())) ;
 		}
 
 
@@ -312,13 +311,13 @@ public class XA {
 			final Class<? extends iExtruder> extruderClass = Reflection.type(extruderClassname).loadAs(iExtruder.class) ;
 			final iExtruder lister = Reflection.constructor().in(extruderClass).newInstance() ;
 
-			try ( FileWriter fileWriter = new FileWriter((String) actx.decodedArgs.get($ArgLong_XRef)); PrintWriter out = new PrintWriter(fileWriter); ) {
+			try ( FileWriter fileWriter = new FileWriter((String) actx.$args().decodedArgs().get($ArgLong_XRef)); PrintWriter out = new PrintWriter(fileWriter); ) {
 				lister.extrude(out, actx) ;
 			}
 
 			Console.info("") ;
-			Console.info((String) actx.decodedArgs.get($ArgLong_XRef)) ;
-			Console.info(FileUtils.readFileToString(new File((String) actx.decodedArgs.get($ArgLong_XRef)), Charset.defaultCharset())) ;
+			Console.info((String) actx.$args().decodedArgs().get($ArgLong_XRef)) ;
+			Console.info(FileUtils.readFileToString(new File((String) actx.$args().decodedArgs().get($ArgLong_XRef)), Charset.defaultCharset())) ;
 		}
 
 
@@ -348,7 +347,7 @@ public class XA {
 		final XA$Args $args = new XA$Args($cmd, $props, args, Console) ;
 
 		final Map<String, Object> $ctx = new HashMap<>() ;
-		Map<String, Object> $decodedArgs = $args.decodeCommandLine($args, CommandLineOptions, $props, $ctx, ExitOnHelpOrVersion, Console) ;
+		$args.decodeCommandLine($args, CommandLineOptions, $props, $ctx, ExitOnHelpOrVersion, Console) ;
 
 		//
 
@@ -398,18 +397,18 @@ public class XA {
 
 		// Decode misc. arguments ...
 
-		$decodedArgs = XA$Args.decodeMiscArgs($args, $decodedArgs, $cmd, $props, $ctx, Console) ;
+		XA$Args.decodeMiscArgs($args, $cmd, $props, $ctx, Console) ;
 
 		logEvent($args, Init, "init", "(init) {}: props: {}", XA.class, $props) ;
 		logEvent($args, Init, "init", "(init) {}: args: {}", XA.class, Arrays.asList(_args)) ;
-		logEvent($args, Init, "init", "(init) {}: decodedArgs: {}", XA.class, $decodedArgs) ;
+		logEvent($args, Init, "init", "(init) {}: decodedArgs: {}", XA.class, $args.decodedArgs()) ;
 
 
 		// Instantiate and process ...
 
-		final XA $ = new XA($actx, $cmd, $args, $decodedArgs, $props) ;
+		final XA $ = new XA($actx, $cmd, $args, $props) ;
 
-		CLArgs.printToolUsage(AppUsage, AppDesc, $decodedArgs, Console) ;
+		CLArgs.printToolUsage(AppUsage, AppDesc, $args.decodedArgs(), Console) ;
 		CLArgs.printToolUsage(AppUsage, AppDesc, $cmd.getOptions(), Console) ;
 
 

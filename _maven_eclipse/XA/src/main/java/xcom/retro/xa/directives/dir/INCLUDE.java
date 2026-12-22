@@ -68,7 +68,7 @@ public class INCLUDE implements iDirective {
 		final String operandAs_value = DIRS_coerceAs(_operandAs) ;
 		final String operandList_value = DIRS_coerceList(_operandList) ;
 
-		final String fSpec = FilenameUtils.getFullPath((String) actx.decodedArgs().get("source")) + operand1_value ;
+		final String fSpec = FilenameUtils.getFullPath((String) actx.$args().decodedArgs().get("source")) + operand1_value ;
 
 		logEvent(actx.$args(), actx.phase(), "INCLUDE", "(INCLUDE) {}: fSpec: {}", this.getClass(), fSpec) ;
 		logEvent(actx.$args(), actx.phase(), "INCLUDE", "(INCLUDE) {}: as: {}", this.getClass(), operandAs_value) ;

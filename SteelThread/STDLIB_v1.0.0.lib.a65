@@ -9,16 +9,21 @@
 ;                                                                                               ;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-;
 ;   Label           OPC     Operand/Arg(s)
 ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;
-;
+
+                   .ifndef  RTSWPB_rap
+                       .segment "MPU65XX_ZP"
+
+                       .scope   RTSWPB_rap
+        RTSWPB_rap     .word    $FFFF
+                   .endif
 
 
-   .JSRWPB     .macro   sub, ra        ; Jump to SubRoutine w/Parameter Block
+   .JSRWPB     .macro   sub, ra         ; Jump to SubRoutine w/Parameter Block
 
                     JSR     $0210 ;${sub}
-                   .word    $0207 ;${ra} -1   ; Point 1 byte before actual return address
+                   .word    $0207 ;${ra} -1     ; Point 1 byte before actual return address
 
                .endmacro
 
@@ -53,12 +58,5 @@
                     PHA
 
                     RTS
-
-                   .ifndef  RTSWPB_rap
-                       .segment "MPU65XX_ZP"
-
-                       .scope   RTSWPB_rap
-        RTSWPB_rap     .word    $FFFF
-                   .endif
 
                .endmacro

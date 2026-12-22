@@ -1,0 +1,167 @@
+        1:
+        2:
+        3:                    ;
+        4:                    ;   Label           OPC     Operand/Arg(s)
+        5:                    ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;
+        6:                    ;
+        7:
+        8:                                   .include  "_STDLIB.def.a65", as=.STDL, list=.list
+A.01    9:
+A.02   10:
+A.03   11:                    ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+A.04   12:                    ;                                                                                               ;
+A.05   13:                    ;                                  Standard Library Definitions                                 ;
+A.06   14:                    ;                                                                                               ;
+A.07   15:                    ;       Version: v1.0.0                                                                         ;
+A.08   16:                    ;       Author: Craig Gregory (CJG)                                                             ;
+A.09   17:                    ;                                                                                               ;
+A.10   18:                    ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+A.11   19:
+A.12   20:                    ;   Label           OPC     Operand/Arg(s)
+A.13   21:                    ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;
+A.14   22:
+A.15   23: (0001)                 V1             .equ     1
+A.16   24:
+A.17   25:
+A.18   26:                       .DECLARE    .macro   ver
+A.19
+A.20                                             .ifndef  declared
+A.21
+A.22                                                 .scope   declared, as=.stdl
+A.23                                  declared       .equ     ${ver}
+A.24
+A.25                                                 .if ${ver} == V1
+A.26                                                     .include "STDLIB_v1.0.0.lib.a65", as=.stdl, list=.list
+A.27                                                 .endif
+A.28                                             .endif
+A.29                                         .endmacro
+A.30   27:
+       28:
+       29:                                       .STDL:.DECLARE   .STDL:V1, list=.list
+A.19   30:
+A.20   31:                                       .ifndef  declared
+A.21   32:
+A.22   33:                                           .scope   declared, as=.stdl
+A.23   34: (0001)                     declared       .equ     .STDL:V1
+A.24   35:
+A.25   36:                                           .if .STDL:V1 == V1
+A.26   37:                                               .include "STDLIB_v1.0.0.lib.a65", as=.stdl, list=.list
+B.01   38:
+B.02   39:
+B.03   40:                    ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+B.04   41:                    ;                                                                                               ;
+B.05   42:                    ;                                       Standard Library                                        ;
+B.06   43:                    ;                                                                                               ;
+B.07   44:                    ;       Version: v1.0.0                                                                         ;
+B.08   45:                    ;       Author: Craig Gregory (CJG)                                                             ;
+B.09   46:                    ;                                                                                               ;
+B.10   47:                    ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+B.11   48:
+B.12   49:                    ;   Label           OPC     Operand/Arg(s)
+B.13   50:                    ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;
+B.14   51:
+B.15   52:                                       .ifndef  RTSWPB_rap
+B.16   53:                                           .segment "MPU65XX_ZP"
+B.17   54:
+B.18   55:                                           .scope   RTSWPB_rap
+B.19   56:  0000 FF FF                RTSWPB_rap     .word    $FFFF
+B.20   57:                                       .endif
+B.21   58:
+B.22   59:
+B.23   60:                       .JSRWPB     .macro   sub, ra         ; Jump to SubRoutine w/Parameter Block
+B.24
+B.25                                              JSR     ${sub}
+B.26                                             .word    ${ra} -1     ; Point 1 byte before actual return address
+B.27
+B.28                                         .endmacro
+B.29   61:
+B.30   62:
+B.31   63:                       .RTSWPB     .macro                   ; ReTurn from Subroutine w/Parameter Block
+B.32
+B.33                                      ; Pull return address from stack, use as pointer to fetch actual return address
+B.34
+B.35                                      ; Pull return address into X:Y
+B.36
+B.37                                              PLA                 ; Pull RAP low-byte
+B.38                                              TAY
+B.39                                              PLA                 ; Pull RAP high-byte
+B.40                                              TAX
+B.41
+B.42                                      ; 6502 return addresses on stack are 1 byte before actual return address
+B.43
+B.44                                              INY
+B.45                                              STY     RTSWPB_rap
+B.46                                              BNE     @ne
+B.47                                              INX
+B.48                                      @ne
+B.49                                              STX     RTSWPB_rap +1
+B.50
+B.51                                      ; Push return address on to stack
+B.52
+B.53                                              LDY     #$01
+B.54                                              LDA     [RTSWPB_rap], Y    ; High-byte first
+B.55                                              PHA
+B.56                                              DEY
+B.57                                              LDA     [RTSWPB_rap], Y    ; Low-byte second
+B.58                                              PHA
+B.59
+B.60                                              RTS
+B.61
+B.62                                         .endmacro
+B.63   64:
+A.27   65:                                           .endif
+A.28   66:                                       .endif
+       67:
+       68:
+       69:                                   .org      $0200
+       70:
+       71:                                       .STDL:.JSRWPB    mySub, @eopb, list=.list
+B.24   72:
+B.25   73:  0200 20 10 02                         JSR     mySub
+B.26   74:  0203 07 02                           .word    @eopb -1     ; Point 1 byte before actual return address
+B.27   75:
+       76:  0205 00                   argA       .byte    $00
+       77:  0206 FF FF                argB       .word    $FFFF
+       78:                            @eopb
+       79:
+       80:  0208 EA                               NOP                 ; Execution returns here
+       81:  0209 00                               BRK
+       82:
+       83:
+       84:                                   .align    0x0F
+       85:
+       86:                        mySub
+       87:  020D EA                               NOP                 ; Body of subroutine
+       88:
+       89:                                       .STDL:.RTSWPB    list=.list
+B.32   90:
+B.33   91:                                ; Pull return address from stack, use as pointer to fetch actual return address
+B.34   92:
+B.35   93:                                ; Pull return address into X:Y
+B.36   94:
+B.37   95:  020E 68                               PLA                 ; Pull RAP low-byte
+B.38   96:  020F A8                               TAY
+B.39   97:  0210 68                               PLA                 ; Pull RAP high-byte
+B.40   98:  0211 AA                               TAX
+B.41   99:
+B.42  100:                                ; 6502 return addresses on stack are 1 byte before actual return address
+B.43  101:
+B.44  102:  0212 C8                               INY
+B.45  103:  0213 84 00                            STY     RTSWPB_rap
+B.46  104:  0215 D0 01                            BNE     @ne
+B.47  105:  0217 E8                               INX
+B.48  106:                                @ne
+B.49  107:  0218 86 01                            STX     RTSWPB_rap +1
+B.50  108:
+B.51  109:                                ; Push return address on to stack
+B.52  110:
+B.53  111:  021A A0 01                            LDY     #$01
+B.54  112:  021C B1 00                            LDA     [RTSWPB_rap], Y    ; High-byte first
+B.55  113:  021E 48                               PHA
+B.56  114:  021F 88                               DEY
+B.57  115:  0220 B1 00                            LDA     [RTSWPB_rap], Y    ; Low-byte second
+B.58  116:  0222 48                               PHA
+B.59  117:
+B.60  118:  0223 60                               RTS
+B.61  119:
+      120:

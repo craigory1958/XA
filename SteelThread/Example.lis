@@ -2,7 +2,7 @@
        2:
        3:                    ;
        4:                    ;   Label           OPC     Operand/Arg(s)
-       5:                    ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;
+       5:                    ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;
        6:                    ;
        7:
        8:                                   .include  "_STDLIB.def.a65", as=.STDL
@@ -13,10 +13,10 @@
       13:                                   .org      $0200
       14:
       15:                                       .STDL:.JSRWPB    mySub, @eopb, list=.list
-B.19  16:
-B.20  17:  0200 20 10 02                         JSR     mySub
-B.21  18:  0203 07 02                           .word    @eopb -1   ; Point 1 byte before actual return address
-B.22  19:
+B.24  16:
+B.25  17:  0200 20 10 02                         JSR     mySub
+B.26  18:  0203 07 02                           .word    @eopb -1     ; Point 1 byte before actual return address
+B.27  19:
       20:  0205 00                   argA       .byte    $00
       21:  0206 FF FF                argB       .word    $FFFF
       22:                            @eopb
@@ -31,41 +31,34 @@ B.22  19:
       31:  020D EA                               NOP                 ; Body of subroutine
       32:
       33:                                       .STDL:.RTSWPB    list=.list
-B.27  34:
-B.28  35:                                ; Pull return address from stack, use as pointer to fetch actual return address
-B.29  36:
-B.30  37:                                ; Pull return address into X:Y
-B.31  38:
-B.32  39:  020E 68                               PLA                 ; Pull RAP low-byte
-B.33  40:  020F A8                               TAY
-B.34  41:  0210 68                               PLA                 ; Pull RAP high-byte
-B.35  42:  0211 AA                               TAX
-B.36  43:
-B.37  44:                                ; 6502 return addresses on stack are 1 byte before actual return address
-B.38  45:
-B.39  46:  0212 C8                               INY
-B.40  47:  0213 8C 00 00                         STY     RTSWPB_rap
-B.41  48:  0216 D0 01                            BNE     @ne
-B.42  49:  0218 E8                               INX
-B.43  50:                                @ne
-B.44  51:  0219 8E 01 00                         STX     RTSWPB_rap +1
-B.45  52:
-B.46  53:                                ; Push return address on to stack
-B.47  54:
-B.48  55:  021C A0 01                            LDY     #$01
-B.49  56:  021E B1 00                            LDA     [RTSWPB_rap], Y    ; High-byte first
-B.50  57:  0220 48                               PHA
-B.51  58:  0221 88                               DEY
-B.52  59:  0222 B1 00                            LDA     [RTSWPB_rap], Y    ; Low-byte second
-B.53  60:  0224 48                               PHA
-B.54  61:
-B.55  62:  0225 60                               RTS
-B.56  63:
-B.57  64:                                       .ifndef  RTSWPB_rap
-B.58  65:                                           .segment "MPU65XX_ZP"
-B.59  66:
-B.60  67:                                           .scope   RTSWPB_rap
-B.61  68:  0000 FF FF                RTSWPB_rap     .word    $FFFF
-B.62  69:                                       .endif
-B.63  70:
-      71:
+B.32  34:
+B.33  35:                                ; Pull return address from stack, use as pointer to fetch actual return address
+B.34  36:
+B.35  37:                                ; Pull return address into X:Y
+B.36  38:
+B.37  39:  020E 68                               PLA                 ; Pull RAP low-byte
+B.38  40:  020F A8                               TAY
+B.39  41:  0210 68                               PLA                 ; Pull RAP high-byte
+B.40  42:  0211 AA                               TAX
+B.41  43:
+B.42  44:                                ; 6502 return addresses on stack are 1 byte before actual return address
+B.43  45:
+B.44  46:  0212 C8                               INY
+B.45  47:  0213 84 00                            STY     RTSWPB_rap
+B.46  48:  0215 D0 01                            BNE     @ne
+B.47  49:  0217 E8                               INX
+B.48  50:                                @ne
+B.49  51:  0218 86 01                            STX     RTSWPB_rap +1
+B.50  52:
+B.51  53:                                ; Push return address on to stack
+B.52  54:
+B.53  55:  021A A0 01                            LDY     #$01
+B.54  56:  021C B1 00                            LDA     [RTSWPB_rap], Y    ; High-byte first
+B.55  57:  021E 48                               PHA
+B.56  58:  021F 88                               DEY
+B.57  59:  0220 B1 00                            LDA     [RTSWPB_rap], Y    ; Low-byte second
+B.58  60:  0222 48                               PHA
+B.59  61:
+B.60  62:  0223 60                               RTS
+B.61  63:
+      64:
